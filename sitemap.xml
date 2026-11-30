@@ -222,4 +222,22 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/llum-triplica-preu-espanya-alemanya-contracte-indexat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/luz-triplica-precio-espana-alemania-contrato-indexado/"/>
   </url>
+  <url>
+    <loc>https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
+  </url>
 </urlset>
