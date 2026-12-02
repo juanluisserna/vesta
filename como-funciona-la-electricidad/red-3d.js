@@ -178,11 +178,11 @@ export function initRed3D(root, cfg) {
   points.frustumCulled = false; scene.add(points);
 
   /* ---------- estado y datos ---------- */
-  const st = { hour: 13, year: '2026', tech: null, layers: { gen: true, trans: true, dist: true, cons: true }, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, acc: {} };
+  const st = { hour: 13, year: '2026', tech: null, layers: { gen: true, trans: true, dist: true, cons: true }, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, acc: {}, flow: true };
   const mixAt = (h, y = st.year) => { const m = cfg.mix[y], o = {}; for (const k in m) o[k] = m[k][h]; return o; };
   let maxMW = 1; for (const y in cfg.mix) for (const k of TECH) maxMW = Math.max(maxMW, ...cfg.mix[y][k]);
   const MWPERPARTICLE = 80;                                      // un punto = unos 120 MW de la generación media de esa hora, por segundo de viaje
-  const q = s => root.querySelector(s), qa = s => [...root.querySelectorAll(s)];
+  const q = s => root.querySelector(s) || document.createElement('div'), qa = s => [...root.querySelectorAll(s)];
   const ui = { hour: q('#r3-hour'), hv: q('#r3-hv'), play: q('#r3-play'), year: q('#r3-year'), read: q('#r3-read'), bars: q('#r3-bars'), msg: q('#r3-msg') };
 
   function readout() {
@@ -193,6 +193,7 @@ export function initRed3D(root, cfg) {
     ui.bars.innerHTML = rows.map(([k, v]) => `<div class="r3b"><span class="r3n"><i style="background:${hex(COLOR[k])}"></i>${T.tech[k]}</span><span class="r3t"><b style="width:${Math.max(1, v / maxMW * 100).toFixed(1)}%;background:${hex(COLOR[k])}"></b></span><span class="r3v">${Math.round(v).toLocaleString(cfg.lang === 'ca' ? 'ca-ES' : 'es-ES')} MW</span></div>`).join('');
     const sh = m.solar / tot, gs = m.gas / tot;
     ui.msg.textContent = sh > .3 ? T.msgSol : (gs > .2 ? T.msgGas : T.msgBase);
+    if (cfg.onHour) cfg.onHour(st.hour, m, tot);
   }
 
   function applyLayers() { for (const k in st.layers) g[k].visible = st.layers[k]; }
@@ -225,14 +226,20 @@ export function initRed3D(root, cfg) {
     pg.setDrawRange(0, n); pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
   }
 
-  /* ---------- cámara (arrastrar para girar) ---------- */
-  const cam = { az: 0, el: .95, d: 10.5, tx: 0, tz: .15 }, camHome = { ...cam };
-  function placeCam() { const r = cam.d; camera.position.set(cam.tx + Math.sin(cam.az) * Math.cos(cam.el) * r, Math.sin(cam.el) * r, cam.tz + Math.cos(cam.az) * Math.cos(cam.el) * r); camera.lookAt(cam.tx, 0, cam.tz); }
+  /* ---------- cámara: objetivo (tgt) y posición real (cam) que lo persigue con suavidad; arrastrar para girar ---------- */
+  const HOME = { az: 0, el: .95, z: 1, x: 0, y: .15 };
+  const tgt = { ...HOME }, cam = { az: 0, el: .95, d: 11, tx: 0, tz: .15 };
+  let base = { d: 11, sx: 0, sz: 0 };
+  const lerpCam = k => {
+    cam.az += (tgt.az - cam.az) * k; cam.el += (tgt.el - cam.el) * k;
+    cam.d += (base.d * tgt.z - cam.d) * k; cam.tx += (base.sx * tgt.z + tgt.x - cam.tx) * k; cam.tz += (base.sz * tgt.z + tgt.y - cam.tz) * k;
+  };
+  function placeCam(dt) { lerpCam(dt == null ? 1 : 1 - Math.exp(-dt * 3.2)); const r = cam.d; camera.position.set(cam.tx + Math.sin(cam.az) * Math.cos(cam.el) * r, Math.sin(cam.el) * r, cam.tz + Math.cos(cam.az) * Math.cos(cam.el) * r); camera.lookAt(cam.tx, 0, cam.tz); }
   let drag = null;
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: cam.az, el: cam.el, id: e.pointerId }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!drag) return; cam.az = Math.max(-.9, Math.min(.9, drag.az - (e.clientX - drag.x) * .006)); cam.el = Math.max(.55, Math.min(1.35, drag.el + (e.clientY - drag.y) * .005)); });
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: tgt.az, el: tgt.el, id: e.pointerId }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; tgt.az = Math.max(-.9, Math.min(.9, drag.az - (e.clientX - drag.x) * .006)); tgt.el = Math.max(.55, Math.min(1.35, drag.el + (e.clientY - drag.y) * .005)); });
   const endDrag = () => { drag = null; }; canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
-  q('#r3-reset').addEventListener('click', () => Object.assign(cam, camHome));
+  q('#r3-reset').addEventListener('click', () => Object.assign(tgt, HOME));
 
   /* ---------- etiquetas de ciudades y centrales ---------- */
   const labelsEl = q('.map3d-labels');
@@ -263,7 +270,7 @@ export function initRed3D(root, cfg) {
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-    cam.d = w < 520 ? 18 : (w < 800 ? 14 : 11); cam.tx = w < 800 ? .5 : 0; camHome.d = cam.d; camHome.tx = cam.tx; return true;
+    base = cfg.layout ? cfg.layout(w, h) : { d: w < 520 ? 18 : (w < 800 ? 14 : 11), sx: w < 800 ? .5 : 0, sz: 0 }; return true;
   }
   function frame(now) {
     requestAnimationFrame(frame);
@@ -273,10 +280,21 @@ export function initRed3D(root, cfg) {
     if (st.play) { hourT += dt; if (hourT > 1.6) { hourT = 0; st.hour = (st.hour + 1) % 24; ui.hour.value = st.hour; readout(); } }
     spawn(dt); stepParticles(dt);
     for (const r of rotors) r.rotation.z += dt * 1.6;
-    placeCam(); renderer.render(scene, camera); placeLabels(canvas.clientWidth, canvas.clientHeight);
+    points.visible = st.flow; placeCam(dt); renderer.render(scene, camera); placeLabels(canvas.clientWidth, canvas.clientHeight);
   }
-  readout(); applyLayers(); resize(); placeCam();
+  readout(); applyLayers(); resize(); lerpCam(1); placeCam();
   for (let i = 0; i < 90; i++) { spawn(1 / 30); stepParticles(1 / 30); }       // arranca con la red ya en marcha
   requestAnimationFrame(frame);
-  root.__red3d = { st, renderer, scene, camera };
+  /* ---------- API para manejar el mapa desde el texto de la página ---------- */
+  const setPlayBtn = () => { ui.play.textContent = st.play ? T.pause : T.play; ui.play.setAttribute('aria-pressed', String(st.play)); };
+  const api = {
+    setHour(h) { st.hour = ((h % 24) + 24) % 24; ui.hour.value = st.hour; hourT = 0; readout(); },
+    setPlay(b) { st.play = b && !matchMedia('(prefers-reduced-motion: reduce)').matches; setPlayBtn(); },
+    setLayers(o) { Object.assign(st.layers, o); qa('.r3-layer').forEach(b => b.setAttribute('aria-pressed', String(st.layers[b.dataset.layer]))); applyLayers(); },
+    setTech(k) { st.tech = k || null; qa('.r3-tech').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.tech === st.tech))); applyTech(); },
+    setFlow(b) { st.flow = b; },
+    goTo(v) { Object.assign(tgt, HOME, v || {}); },
+    state: st
+  };
+  root.__red3d = { st, renderer, scene, camera, api };
 }

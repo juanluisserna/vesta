@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/">
 <link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#101c29">
+<meta name="theme-color" content="#060c13">
 <meta property="og:title" content="Cómo funciona una batería de almacenamiento y qué aporta a la red">
 <meta property="og:description" content="Cómo funciona un sistema de baterías (BESS): celdas, inversor y control; para qué sirve, sus límites y cuántas hay en España.">
 <meta property="og:type" content="article">
@@ -25,9 +25,9 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/como-funciona-la-electricidad/guia.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"Cómo funciona una batería de almacenamiento y qué aporta a la red","description":"Cómo funciona un sistema de baterías (BESS): celdas, inversor y control; para qué sirve, sus límites y cuántas hay en España.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"es-ES","author":{"@type":"Person","name":"Juan Luis Serna García","jobTitle":"Consultor de almacenamiento energético","url":"https://vestaenergia.com/"},"publisher":{"@type":"Organization","name":"Vesta Energia","url":"https://vestaenergia.com/","logo":{"@type":"ImageObject","url":"https://vestaenergia.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestaenergia.com/como-funciona-la-electricidad/baterias/"}}
 </script>
@@ -36,111 +36,33 @@
 </script>
 </head>
 <body>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="logo" href="/">
+<div class="gprog" aria-hidden="true"></div><header class="gh"><a class="logo" href="/">
       <svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs><path fill="url(#lg)" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="url(#lg)" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="url(#lg)" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#fff" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
       Vesta<span style="color:var(--flame)">.</span>
-    </a>
-    <div class="nav-links">
-      <a class="nav-item" href="/#solucion">Solución</a>
-      <a class="nav-item" href="/#como">Cómo funciona</a>
-      <a class="nav-item" href="/#sectores">Sectores</a>
-      <a class="nav-item" href="/como-funciona-la-electricidad/" aria-current="page">Guía</a>
-      <a class="nav-item" href="/blog/">Blog</a>
-      <div class="lang-switch" role="group" aria-label="Idioma"><a class="active" aria-current="true" href="/como-funciona-la-electricidad/baterias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a href="/ca/com-funciona-l-electricitat/bateries/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div>
-      <a class="btn btn-flame btn-sm" href="/#contacto">Auditoría<span class="xs-hide"> gratuita</span></a>
-    </div>
-  </div>
-</nav><article class="article guide">
-  <div class="article-inner">
-    <div class="crumb"><a href="/">Inicio</a> › <a href="/como-funciona-la-electricidad/">Cómo funciona la electricidad</a> › Baterías</div>
-    <span class="eyebrow">Guía</span>
-    <h1>Cómo funciona una batería de almacenamiento y qué aporta a la red</h1>
-    <p class="lede">Una batería no genera electricidad: la guarda cuando sobra o es barata y la devuelve cuando falta o es cara. En una red con mucha solar y viento, esa capacidad de mover energía en el tiempo vale cada vez más.</p>
-    <div class="byline">
-      <span>Por Juan Luis Serna García</span> · <span>2 de diciembre de 2026</span> · <span>4 min de lectura</span>
-    </div>
-
-    <div class="article-body">
-
-<ul class="guide-nav">
-<li><a href="/como-funciona-la-electricidad/">Inicio de la guía</a></li>
-<li><a href="/como-funciona-la-electricidad/red-electrica/">La red eléctrica</a></li>
-<li><a href="/como-funciona-la-electricidad/energia-solar-fotovoltaica/">Solar fotovoltaica</a></li>
-<li><a href="/como-funciona-la-electricidad/baterias/" aria-current="page">Baterías</a></li>
-<li><span title="Próximamente">Eólica · próximamente</span></li>
-<li><span title="Próximamente">Hidráulica y bombeo · próximamente</span></li>
-<li><span title="Próximamente">Nuclear · próximamente</span></li>
-<li><span title="Próximamente">Ciclo combinado (gas) · próximamente</span></li>
-</ul>
-<h2 id="como">Qué hay dentro y cómo funciona</h2>
-<figure><div class="chart"><svg class="flow" viewBox="0 0 800 116" role="img" aria-label="Esquema: la electricidad entra por el inversor, se guarda en las celdas y vuelve a salir por el inversor cuando hace falta.">
-<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7c8f"/></marker></defs>
-<rect x="10.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#2e6bb0" stroke-width="3"/>
-<text class="lab" x="92.5" y="40" text-anchor="middle">Red o solar</text>
-<text class="sub" x="92.5" y="62" text-anchor="middle">Electricidad</text>
-<text class="sub" x="92.5" y="78" text-anchor="middle">que sobra o es barata</text>
-<path d="M181.0 58.0H209.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="215.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#1d2f45" stroke-width="3"/>
-<text class="lab" x="297.5" y="40" text-anchor="middle">Inversor (PCS)</text>
-<text class="sub" x="297.5" y="62" text-anchor="middle">Convierte entre</text>
-<text class="sub" x="297.5" y="78" text-anchor="middle">alterna y continua</text>
-<path d="M386.0 58.0H414.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="420.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#12b886" stroke-width="3"/>
-<text class="lab" x="502.5" y="40" text-anchor="middle">Batería</text>
-<text class="sub" x="502.5" y="62" text-anchor="middle">Celdas de litio</text>
-<text class="sub" x="502.5" y="78" text-anchor="middle">y control (BMS)</text>
-<path d="M591.0 58.0H619.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="625.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#2f7d3e" stroke-width="3"/>
-<text class="lab" x="707.5" y="40" text-anchor="middle">Consumo o red</text>
-<text class="sub" x="707.5" y="62" text-anchor="middle">Devuelve</text>
-<text class="sub" x="707.5" y="78" text-anchor="middle">cuando hace falta</text>
-</svg></div><figcaption><em>Un sistema de baterías (BESS).</em> Esquema simplificado. Un programa de control (EMS) decide cuándo cargar y descargar.</figcaption></figure>
-<ol class="steps">
-<li><div><b>Las celdas guardan energía química</b><span>Al cargar, los iones de litio se mueven de un electrodo a otro y guardan la energía. Al descargar, hacen el camino inverso y los electrones salen por el circuito. Para almacenamiento fijo, las más habituales hoy son de litio-ferrofosfato (LFP).</span></div></li>
-<li><div><b>El BMS vigila cada celda</b><span>El sistema de gestión de la batería controla tensión, temperatura y estado de carga de cada celda, y las protege de trabajar fuera de sus límites.</span></div></li>
-<li><div><b>El inversor conecta con la red</b><span>La batería almacena corriente continua y la red usa alterna. El inversor (PCS) convierte en los dos sentidos y fija con qué potencia se carga o se descarga.</span></div></li>
-<li><div><b>El EMS decide cuándo</b><span>Un programa mira precios, consumo y reglas de la red, y ordena cargar o descargar para cumplir el objetivo: recortar un pico, aprovechar el excedente solar o dar respaldo.</span></div></li>
-</ol>
-<p>Para entender las cifras: la potencia (MW) es cuánto puede entregar a la vez; la capacidad (MWh) es cuánta energía guarda. Una batería de 1 MW y 2 MWh puede entregar 1 MW durante 2 horas.</p>
-<h2 id="usos">Para qué sirve</h2>
-<ul>
-<li><strong>Mover energía en el tiempo.</strong> Cargar cuando sobra o es barata (el mediodía solar) y descargar cuando es cara (la tarde y la noche).</li>
-<li><strong>Recortar picos de potencia.</strong> Reducir la potencia máxima que una instalación toma de la red.</li>
-<li><strong>Dar respaldo.</strong> Mantener funcionando una carga crítica si falla el suministro.</li>
-<li><strong>Conectarse donde la red está llena.</strong> Con un permiso de acceso flexible, una batería puede conectarse aunque no haya capacidad firme, aceptando que la distribuidora limite su potencia en momentos de congestión.</li>
-</ul>
-<h2 id="pros">Ventajas y límites</h2>
-<div class="pc2"><div class="box ok"><h3>Ventajas</h3><ul><li>Respuesta rapidísima: de cero a plena potencia en fracciones de segundo.</li><li>Modular: se amplía añadiendo contenedores.</li><li>No emite al operar y no necesita combustible.</li><li>Complementa a la solar y la eólica: guarda lo que sobra para cuando falta.</li></ul></div><div class="box ko"><h3>Límites</h3><ul><li>Duran horas, no días: sirven para mover energía en el día, no para cubrir semanas sin sol y viento.</li><li>No generan: guardan. Se pierde una parte de la energía al cargar y descargar.</li><li>Las celdas se degradan con el uso y con los años.</li><li>Exigen protección contra incendios y un buen diseño, y su rentabilidad depende de reglas y precios que cambian.</li></ul></div></div>
-<p>Una batería no sustituye a la red: BBVA Research recomienda impulsar el almacenamiento y la flexibilidad, pero no como un sustituto de la ampliación de la red. Y la resolución de la CNMC sobre acceso flexible no fija ningún precio, peaje ni compensación para quien acepta una limitación.</p>
-<div class="spain"><h3>Las baterías en España</h3><ul>
-<li><strong>96 MW</strong> a finales de 2025, según Red Eléctrica, y unos <strong>306 MW</strong> en noviembre de 2026, según datos de Red Eléctrica recogidos por AleaSoft. Es una cita de un tercero, no una cifra publicada por el Gobierno.</li>
-<li>El bombeo suma <strong>3.331 MW</strong>: las baterías son todavía menos de una décima parte.</li>
-<li>Los proyectos de baterías con acceso a la red concedido suman <strong>35,2 GW</strong>, y otros 14,7 GW esperan permiso. Que se construyan depende de la conexión, la seguridad y la financiación.</li>
-</ul><p style="margin:10px 0 0;font-size:.85rem;color:#c2d0de">Fuentes: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a> y <a href="https://elperiodicodelaenergia.com/el-almacenamiento-con-baterias-en-espana-afronta-nuevos-retos-conexion-a-la-red-seguridad-y-financiacionacion" rel="noopener">El Periódico de la Energía</a> (18 de noviembre de 2026); acceso flexible: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17571" rel="noopener">BOE-A-2026-17571</a>.</p></div>
-<h2 id="empresa">Y para una empresa</h2>
-<p>Para una empresa, lo que importa es cuánto de su consumo cae en las horas caras y cuánta potencia pide en sus picos. Con eso se puede estimar qué haría una batería en su caso. Con datos públicos no se puede calcular cuánto ahorraría una empresa concreta: depende de su consumo, su contrato y de lo que acepte su distribuidora. En el modelo Energy as a Service (EaaS), el activo lo financia un fondo y el pago se integra en la operación.</p>
-<div class="related">
-<a href="/blog/cuanto-almacenamiento-hay-en-espana/"><b>España tiene menos baterías de las que crees: el 0,76 % de lo que consume en su día más cargado</b>Cuántas baterías hay y qué falta.</a>
-<a href="/blog/mercado-de-capacidad-empresas/"><b>Una batería en tu empresa podrá cobrar por estar disponible, pero casi nunca sola</b>Qué puede cobrar una batería.</a>
-<a href="/blog/bateria-almacen-frigorifico/"><b>Qué gana un almacén frigorífico con una batería, de lo seguro a lo posible</b>Un caso real, de lo seguro a lo posible.</a>
-</div>
-<div class="cta"><h3>¿Cuánto de tu consumo cae en las horas caras?</h3><p>Con tu autorización descargamos tu curva de consumo real de Datadis y, en una semana, te decimos qué resultado puedes esperar, con números: cuánto de tu consumo cae en las horas caras, cuánto pagas por los picos y qué opción te encaja. Si el caso no sale, también te lo decimos. La auditoría no cuesta nada y no hay inversión inicial.</p><a class="btn btn-flame" href="/#contacto">Solicitar la auditoría gratuita</a></div>
-
-    </div>
-  </div>
-</article>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-logo">
-      <svg viewBox="0 0 100 100"><path fill="#ffb52e" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="#ffb52e" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="#ffb52e" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#0b141d" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
-      Vesta Energia
-    </div>
-    <div>Barcelona · <a href="/">vestaenergia.com</a> · <a href="/blog/">Blog</a> · <a href="/como-funciona-la-electricidad/">Guía</a></div>
-    <div>© 2026 Vesta Energia</div>
-  </div>
-</footer>
+    </a><span class="gtitle">Guía · Cómo funciona la electricidad</span><nav aria-label="Guía"><a href="/como-funciona-la-electricidad/">Recorrido</a><a href="/como-funciona-la-electricidad/red-electrica/">La red</a><a href="/como-funciona-la-electricidad/energia-solar-fotovoltaica/">Solar</a><a href="/como-funciona-la-electricidad/baterias/" aria-current="page">Baterías</a><span title="Eólica, hidráulica y bombeo, nuclear y ciclo combinado">+4 pronto</span></nav><div class="langs" role="group" aria-label="Idioma"><a class="on" href="/como-funciona-la-electricidad/baterias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a href="/ca/com-funciona-l-electricitat/bateries/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div><a class="cta-s" href="/#contacto">Auditoría gratuita</a></header>
+<main>
+<section class="hero2"><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> / <a href="/como-funciona-la-electricidad/">Cómo funciona la electricidad</a> / Baterías</div><div class="k">Baterías</div><h1>Cómo funciona una batería de almacenamiento y qué aporta a la red</h1><p class="lede">Una batería no genera electricidad: la guarda cuando sobra o es barata y la devuelve cuando falta o es cara. En una red con mucha solar y viento, esa capacidad de mover energía en el tiempo vale cada vez más.</p></div></section>
+<section class="sec" id="dentro"><div class="wrap"><div class="k">Qué hay dentro</div><h2>Cuatro piezas dentro de un contenedor</h2>
+      <div class="lab2" data-blk><div class="viz"><svg viewBox="0 0 480 215" role="img" aria-label="Esquema de un sistema de baterías: la electricidad entra por el inversor, se guarda en las celdas y un programa de control decide cuándo cargar y descargar"><g class="blk"><path class="arr" d="M150 55 H175"/><path class="arr" d="M305 55 H330"/><path class="arr" d="M240 90 V120" stroke-dasharray="4 4"/><path class="pulse" d="M150 55 H175 M305 55 H330"/><g data-hl="1" tabindex="0"><rect x="20" y="20" width="130" height="70" rx="12"/><text x="85.0" y="48" text-anchor="middle">Red o solar</text><text class="s" x="85.0" y="66" text-anchor="middle">Electricidad que</text><text class="s" x="85.0" y="79" text-anchor="middle">sobra o es barata</text></g><g data-hl="2" tabindex="0"><rect x="175" y="20" width="130" height="70" rx="12"/><text x="240.0" y="48" text-anchor="middle">Inversor (PCS)</text><text class="s" x="240.0" y="66" text-anchor="middle">Convierte entre</text><text class="s" x="240.0" y="79" text-anchor="middle">alterna y continua</text></g><g data-hl="3" tabindex="0"><rect x="330" y="20" width="130" height="70" rx="12"/><text x="395.0" y="48" text-anchor="middle">Celdas y BMS</text><text class="s" x="395.0" y="66" text-anchor="middle">Litio y control</text><text class="s" x="395.0" y="79" text-anchor="middle">de cada celda</text></g><g data-hl="4" tabindex="0"><rect x="175" y="120" width="130" height="70" rx="12"/><text x="240.0" y="148" text-anchor="middle">EMS</text><text class="s" x="240.0" y="166" text-anchor="middle">Decide cuándo</text><text class="s" x="240.0" y="179" text-anchor="middle">cargar y descargar</text></g></g></svg></div><ol class="stepl" style="margin:0"><li data-hl="3" class="hot"><div><b>Las celdas guardan energía química</b><span>Al cargar, los iones de litio se mueven de un electrodo a otro y guardan la energía; al descargar, hacen el camino inverso. Para almacenamiento fijo, las más habituales hoy son de litio-ferrofosfato (LFP).</span></div></li><li data-hl="3" class="hot"><div><b>El BMS vigila cada celda</b><span>El sistema de gestión de la batería controla tensión, temperatura y estado de carga, y protege las celdas de trabajar fuera de sus límites.</span></div></li><li data-hl="2" class="hot"><div><b>El inversor conecta con la red</b><span>La batería guarda corriente continua y la red usa alterna. El inversor (PCS) convierte en los dos sentidos y fija con qué potencia se carga o se descarga.</span></div></li><li data-hl="4" class="hot"><div><b>El EMS decide cuándo</b><span>Un programa mira precios, consumo y reglas de la red, y ordena cargar o descargar para cumplir el objetivo: recortar un pico, aprovechar el excedente solar o dar respaldo.</span></div></li></ol></div>
+      <div class="prose" style="margin-top:26px"><p>Para entender las cifras: la <b>potencia</b> (MW) es cuánto puede entregar a la vez; la <b>capacidad</b> (MWh) es cuánta energía guarda. Una batería de 1 MW y 2 MWh puede entregar 1 MW durante 2 horas.</p></div></div></section>
+<section class="sec alt" id="pico"><div class="wrap"><div class="k">Pruébalo</div><h2>Recorta el pico de una fábrica</h2>
+      <p class="intro">Muchas empresas pagan por la potencia máxima que toman de la red, aunque solo la usen unas horas. Una batería puede aportar esa punta en lugar de la red. Elige su tamaño y mira cuánto baja el pico en una fábrica de ejemplo.</p>
+      <div class="lab2" id="bat"><div class="ctl"><div class="field"><label for="bt-p"><span>Potencia de la batería</span><output id="bt-po"></output></label><input type="range" id="bt-p" min="0" max="500" step="25" value="250"></div><div class="field"><label for="bt-e"><span>Energía que guarda</span><output id="bt-eo"></output></label><input type="range" id="bt-e" min="0" max="2000" step="100" value="1000"></div><div class="say" id="bt-say" aria-live="polite"></div></div>
+      <div class="viz"><div id="bt-chart"></div><div class="legend"><span><i style="background:#93a4b7"></i>Consumo sin batería (kW)</span><span><i style="background:#ffb52e"></i>Lo que tomas de la red con batería</span></div></div></div>
+      <p class="src">Ejemplo ilustrativo: fábrica inventada con un pico de 1.000 kW por la mañana y otro por la tarde. La batería carga cuando hay margen y descarga para mantener el tope más bajo posible, con un 90 % de rendimiento al cargar. No es una previsión de ahorro: eso depende de tu consumo real, tu contrato y tus peajes.</p></div></section>
+<section class="sec" id="usos"><div class="wrap"><div class="k">Para qué sirve</div><h2>Cuatro usos, y sus límites</h2>
+      <ul class="prose" style="list-style:none;margin:0 0 8px"><li style="margin-bottom:12px"><b>Mover energía en el tiempo.</b> Cargar cuando sobra o es barata (el mediodía solar) y descargar cuando es cara (la tarde y la noche).</li><li style="margin-bottom:12px"><b>Recortar picos de potencia.</b> Reducir la potencia máxima que una instalación toma de la red.</li><li style="margin-bottom:12px"><b>Dar respaldo.</b> Mantener funcionando una carga crítica si falla el suministro.</li><li style="margin-bottom:12px"><b>Conectarse donde la red está llena.</b> Con un permiso de acceso flexible, una batería puede conectarse aunque no haya capacidad firme, aceptando que la distribuidora limite su potencia en momentos de congestión.</li></ul>
+      <div class="pc2"><div class="box ok"><h3>Ventajas</h3><ul><li>Respuesta rapidísima: de cero a plena potencia en fracciones de segundo.</li><li>Modular: se amplía añadiendo contenedores.</li><li>No emite al operar y no necesita combustible.</li><li>Complementa a la solar y la eólica: guarda lo que sobra para cuando falta.</li></ul></div><div class="box ko"><h3>Límites</h3><ul><li>Duran horas, no días: sirven para mover energía dentro del día, no para cubrir semanas sin sol y viento.</li><li>No generan: guardan. Se pierde una parte de la energía al cargar y descargar.</li><li>Las celdas se degradan con el uso y con los años.</li><li>Exigen protección contra incendios y un buen diseño, y su rentabilidad depende de reglas y precios que cambian.</li></ul></div></div>
+      <div class="prose"><p>Una batería no sustituye a la red: BBVA Research recomienda impulsar el almacenamiento y la flexibilidad, pero no como un sustituto de la ampliación de la red. Y la resolución de la CNMC sobre acceso flexible no fija ningún precio, peaje ni compensación para quien acepta una limitación.</p></div></div></section>
+<section class="sec alt" id="espana"><div class="wrap"><div class="k">Las baterías en España</div><h2>Todavía pocas, y muchas esperando</h2>
+      <div class="tiles"><div class="tile" style="--c:#38d9a9"><div class="u"></div><div class="n">96<small>MW</small></div><p>a finales de 2025, según Red Eléctrica.</p></div><div class="tile" style="--c:#38d9a9"><div class="u"></div><div class="n">≈306<small>MW</small></div><p>en noviembre de 2026, según datos de Red Eléctrica recogidos por AleaSoft. Es una cita de un tercero, no una cifra del Gobierno.</p></div><div class="tile" style="--c:#228be6"><div class="u"></div><div class="n">3.331<small>MW</small></div><p>de bombeo: las baterías son todavía menos de una décima parte.</p></div><div class="tile" style="--c:#ffb52e"><div class="u"></div><div class="n">35,2<small>GW</small></div><p>de proyectos con acceso a la red concedido, y otros 14,7 GW esperan permiso. Que se construyan depende de la conexión, la seguridad y la financiación.</p></div></div>
+      <p class="src">Fuentes: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a> y <a href="https://elperiodicodelaenergia.com/el-almacenamiento-con-baterias-en-espana-afronta-nuevos-retos-conexion-a-la-red-seguridad-y-financiacionacion" rel="noopener">El Periódico de la Energía</a> (18 de noviembre de 2026); acceso flexible: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17571" rel="noopener">BOE-A-2026-17571</a>.</p>
+      <div class="prose" style="margin-top:28px"><h3>Y para una empresa</h3><p>Lo que importa es cuánto de tu consumo cae en las horas caras y cuánta potencia pides en tus picos. Con datos públicos no se puede calcular cuánto ahorraría una empresa concreta: depende de su consumo, su contrato y de lo que acepte su distribuidora. En el modelo Energy as a Service (EaaS), el activo lo financia un fondo y el pago se integra en la operación.</p></div>
+      <div class="cards3"><a class="cardb" href="/blog/cuanto-almacenamiento-hay-en-espana/"><b>España tiene menos baterías de las que crees: el 0,76 % de lo que consume en su día más cargado</b><span>Cuántas baterías hay y qué falta.</span></a><a class="cardb" href="/blog/mercado-de-capacidad-empresas/"><b>Una batería en tu empresa podrá cobrar por estar disponible, pero casi nunca sola</b><span>Qué puede cobrar una batería.</span></a><a class="cardb" href="/blog/bateria-almacen-frigorifico/"><b>Qué gana un almacén frigorífico con una batería, de lo seguro a lo posible</b><span>Un caso real, de lo seguro a lo posible.</span></a></div></div></section>
+<section class="cta2"><div class="wrap"><h2>¿Cuánto de tu consumo cae en las horas caras?</h2><p>Con tu autorización descargamos tu curva de consumo real de Datadis y, en una semana, te decimos qué resultado puedes esperar, con números: cuánto de tu consumo cae en las horas caras, cuánto pagas por los picos y qué opción te encaja. Si el caso no sale, también te lo decimos. La auditoría no cuesta nada y no hay inversión inicial.</p><a class="btn" href="/#contacto">Solicitar la auditoría gratuita</a></div></section>
+</main>
+<footer class="gf"><div class="wrap"><span>© 2026 Vesta Energia · Barcelona</span><span><a href="/">vestaenergia.com</a> · <a href="/blog/">Blog</a> · <a href="/como-funciona-la-electricidad/">Guía</a></span></div></footer>
+<script type="application/json" id="g-cfg">{"lang":"es","page":"bat","t":{"map":{"play":"Reproducir","pause":"Pausa","tech":{"solar":"Solar","eolica":"Eólica","hidraulica":"Hidráulica y bombeo","nuclear":"Nuclear","gas":"Gas"},"msgSol":"A mediodía manda la solar y el gas baja a su mínimo.","msgGas":"Cuando cae el sol suben el gas y el agua para cubrir la demanda.","msgBase":"De madrugada, la nuclear y la eólica sostienen casi todo."},"more":"Ver la página","soon":"Próximamente","prof":"Un día medio de noviembre de 2026, hora a hora (arrastra para recorrerlo)","ofgen":"de la generación","bat":{"cap":"Potencia instalada de baterías en España","y25":"Finales de 2025","n26":"Noviembre de 2026","alt":"Baterías en España: 96 MW a finales de 2025 y unos 306 MW en noviembre de 2026","read":"Red Eléctrica; la cifra de 2026 la recoge AleaSoft (cita de un tercero).","chartalt":"Consumo de una fábrica de ejemplo a lo largo del día, con y sin batería. Con batería, el pico baja.","l0":"Sin batería","l1":"Con batería","none":"Con esta batería el pico no baja: es demasiado pequeña para este consumo.","res":"El pico que tomas de la red baja de <b>{p0} kW<\/b> a <b>{p1} kW<\/b> (−{r} %). Es una fábrica inventada: lo que eso valga en euros depende de tu contrato y de tus peajes."},"gapnames":{"nuclear":"Nuclear","eolica":"Eólica","solar":"Solar","hidra":"Hidráulica y bombeo","gas":"Gas"},"gapalt":"Generación de España por hora en un día medio de noviembre de 2026, apilada por tecnología. La zona roja es lo que falta al quitar tecnologías.","gapline":"Lo que había (generación total)","gap0":"Con todas las piezas, la generación cubre cada hora. <b>Quita una<\/b> y mira aparecer el hueco rojo.","gap1":"Sin <b>{off}<\/b>, la generación se queda corta: el mayor hueco es de <b>{gw} GW<\/b> a las <b>{h}<\/b>, y falta el <b>{pct} %<\/b> de la energía del día. Habría que importarla, sacarla de un almacenamiento o consumir menos.","v":{"s1":"Con la tensión de partida, la corriente es el 100 % y las pérdidas también. <b>Sube la tensión.<\/b>","sN":"Con <b>{m} veces<\/b> más tensión, la misma potencia viaja con el <b>{i} %<\/b> de la corriente. Como las pérdidas dependen del cuadrado de la corriente, caen al <b>{l} %<\/b>."},"bal":{"ok":"<b>Equilibrio.<\/b> La frecuencia se mantiene en 50 Hz. Es lo que Red Eléctrica busca cada segundo.","low":"Se genera <b>menos<\/b> de lo que se consume: la frecuencia baja. Hay que subir generación (o bajar consumo) enseguida. Las máquinas giratorias frenan la caída unos segundos con su inercia.","high":"Se genera <b>más<\/b> de lo que se consume: la frecuencia sube. Hay que bajar generación, subir consumo o guardar el exceso.","lowv":"Baja de 50 Hz","highv":"Sube de 50 Hz"},"sol":{"night":"De noche no hay producción: los electrones no se mueven.","mid":"Con el sol bajo, el panel produce una parte. Los electrones empiezan a circular.","noon":"Hacia mediodía el panel da lo máximo. Es cuando más energía sobra y más cae el precio del mercado."}},"techs":[],"mix":{"2026":{"bombeo":[944,825,722,692,674,680,951,1379,1441,835,454,407,354,335,403,555,852,1852,2544,2658,2684,2446,1812,1168],"carbon":[76,64,63,62,64,68,72,74,74,74,74,73,73,73,74,76,77,78,77,77,77,77,77,76],"eolica":[9765,9574,9424,9232,9152,9182,9161,9142,8933,8509,8454,8540,8738,8981,9163,9097,9239,9389,9806,10180,10538,10603,10648,10543],"gas":[7058,6715,6458,6299,6182,6295,7161,8043,7885,6162,4839,4246,4033,4053,4273,4689,5903,8171,9267,9496,9403,9069,8174,7225],"hidraulica":[1546,1403,1314,1256,1171,1257,1523,1960,1929,1408,1136,1059,983,989,1076,1267,1644,2389,3048,3207,3212,2760,2165,1709],"nuclear":[5968,5972,5976,5979,5983,5986,5988,5989,5990,5991,5964,5938,5937,5938,5938,5940,5943,5946,5948,5951,5956,5960,5962,5884],"otras":[763,761,755,750,747,752,759,764,764,745,716,691,685,691,701,710,734,761,792,826,812,782,775,751],"solar":[83,71,62,61,59,60,63,101,2359,8429,12124,13660,14423,14360,13792,12154,8649,2730,260,167,151,125,110,88]}}}</script>
+<script type="module" src="/como-funciona-la-electricidad/guia.js"></script>
 </body>
 </html>

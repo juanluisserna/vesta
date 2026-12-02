@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/xarxa-electrica/">
 <link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#101c29">
+<meta name="theme-color" content="#060c13">
 <meta property="og:title" content="Com funciona la xarxa elèctrica d'Espanya: de la central a casa teva o la teva fàbrica">
 <meta property="og:description" content="Com arriba l'electricitat des de les centrals fins a les fàbriques i els habitatges: alta tensió, subestacions, distribució i equilibri en temps real. Amb un mapa 3D en desenvolupament.">
 <meta property="og:type" content="article">
@@ -25,8 +25,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/como-funciona-la-electricidad/guia.css">
 <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 <script type="application/ld+json">
@@ -37,112 +36,39 @@
 </script>
 </head>
 <body>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="logo" href="/">
+<div class="gprog" aria-hidden="true"></div><header class="gh"><a class="logo" href="/">
       <svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs><path fill="url(#lg)" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="url(#lg)" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="url(#lg)" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#fff" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
       Vesta<span style="color:var(--flame)">.</span>
-    </a>
-    <div class="nav-links">
-      <a class="nav-item" href="/#solucion">Solució</a>
-      <a class="nav-item" href="/#como">Com funciona</a>
-      <a class="nav-item" href="/#sectores">Sectors</a>
-      <a class="nav-item" href="/ca/com-funciona-l-electricitat/" aria-current="page">Guia</a>
-      <a class="nav-item" href="/ca/blog/">Blog</a>
-      <div class="lang-switch" role="group" aria-label="Idioma"><a href="/como-funciona-la-electricidad/red-electrica/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a class="active" aria-current="true" href="/ca/com-funciona-l-electricitat/xarxa-electrica/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div>
-      <a class="btn btn-flame btn-sm" href="/#contacto">Auditoria<span class="xs-hide"> gratuïta</span></a>
-    </div>
-  </div>
-</nav><article class="article guide">
-  <div class="article-inner">
-    <div class="crumb"><a href="/">Inici</a> › <a href="/ca/com-funciona-l-electricitat/">Com funciona l'electricitat</a> › La xarxa elèctrica</div>
-    <span class="eyebrow">Guia</span>
-    <h1>Com funciona la xarxa elèctrica d'Espanya: de la central a casa teva o la teva fàbrica</h1>
-    <p class="lede">L'electricitat gairebé no s'emmagatzema: es genera en el mateix instant en què es consumeix. Perquè arribi de la central a casa teva o a la teva fàbrica cal una xarxa amb diversos esglaons de tensió i un equilibri vigilat cada segon.</p>
-    <div class="byline">
-      <span>Per Juan Luis Serna García</span> · <span>2 de desembre de 2026</span> · <span>4 min de lectura</span>
-    </div>
-
-    <div class="article-body">
-
-<ul class="guide-nav">
-<li><a href="/ca/com-funciona-l-electricitat/">Inici de la guia</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/xarxa-electrica/" aria-current="page">La xarxa elèctrica</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/">Solar fotovoltaica</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/bateries/">Bateries</a></li>
-<li><span title="Pròximament">Eòlica · pròximament</span></li>
-<li><span title="Pròximament">Hidràulica i bombament · pròximament</span></li>
-<li><span title="Pròximament">Nuclear · pròximament</span></li>
-<li><span title="Pròximament">Cicle combinat (gas) · pròximament</span></li>
-</ul>
-<h2 id="camino">De la central a l'habitatge: els esglaons de la xarxa</h2>
-<p>Pensa en una canonada. Per portar molta aigua lluny, el més eficient és fer-ho a molta pressió per un tub relativament fi; per arribar a una aixeta, baixes la pressió. Amb l'electricitat passa alguna cosa semblant: la potència és tensió per corrent, i les pèrdues en els cables creixen amb el quadrat del corrent. Per moure la mateixa potència, com més tensió, menys corrent i menys pèrdues. Per això la xarxa té esglaons.</p>
-<ol class="steps">
-<li><div><b>Generació</b><span>Les centrals i els parcs produeixen l'electricitat. Les grans en pugen la tensió amb transformadors per poder injectar-la a la xarxa de transport.</span></div></li>
-<li><div><b>Transport (alta tensió)</b><span>La xarxa de transport, de 220 i 400 kV, uneix les centrals amb les grans zones de consum. A Espanya té 46.155 km de circuits i la gestiona Red Eléctrica, que també és l'operador del sistema.</span></div></li>
-<li><div><b>Subestacions</b><span>Són els nusos de la xarxa: allà es connecten línies i es baixa la tensió amb transformadors. Les de la xarxa de transport sumen 99.071 MVA de capacitat de transformació. Un MVA és, aproximadament, la potència que un transformador pot moure.</span></div></li>
-<li><div><b>Distribució</b><span>Les xarxes de distribució porten l'electricitat des de les subestacions fins a cada consumidor. Cada zona del país té la seva distribuïdora, que manté la xarxa i decideix si hi ha espai per connectar un consum nou.</span></div></li>
-<li><div><b>Consum</b><span>Un habitatge rep 230 volts. Una fàbrica gran sol connectar-se a desenes de milers de volts, i baixa la tensió amb els seus propis transformadors.</span></div></li>
-</ol>
-<p style="font-size:.88rem;color:var(--ink-mute)">Dades de la xarxa de transport: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a> (març del 2026). Els nivells de tensió de 220 i 400 kV i els 230 V d'un habitatge són els habituals a Espanya.</p>
-<h2 id="mapa">El mapa: la xarxa en moviment (prototip)</h2>
-<p>Aquest mapa és un projecte en desenvolupament. Mostra com arriba l'electricitat des de les plantes fins a les ciutats, les fàbriques i els habitatges, amb la generació real de cada hora d'un dia mitjà de novembre. Arrossega per girar-lo, mou l'hora i activa o apaga capes.</p>
-<div class="map3d-wrap"><div class="map3d" id="red3d">
-<canvas role="img" aria-label="Mapa 3D esquemàtic d&#39;Espanya amb centrals, línies d&#39;alta tensió, subestacions i ciutats. L&#39;electricitat es mou de les plantes al consum segons l&#39;hora triada."></canvas>
-<div class="map3d-labels"></div>
-<span class="map3d-badge">Prototip en desenvolupament</span>
-<div class="map3d-nogl" hidden>El teu navegador no pot mostrar el mapa 3D. El gràfic de la guia mostra les mateixes dades.</div>
-<div class="map3d-ui">
-<div class="map3d-row"><label class="r3-hour"><span class="r3-lab">Hora</span><input type="range" id="r3-hour" min="0" max="23" step="1" value="13" aria-label="Hora del dia"><span id="r3-hv">13:00</span></label><button id="r3-play" type="button" aria-pressed="true"></button><select id="r3-year" aria-label="Any"><option value="2026">Novembre del 2026</option><option value="2025">Novembre del 2025</option></select><button id="r3-reset" type="button">Restableix la vista</button></div>
-<div class="map3d-row"><span class="r3-lab">Capes</span><button class="r3-layer" type="button" data-layer="gen" aria-pressed="true">Generació</button><button class="r3-layer" type="button" data-layer="trans" aria-pressed="true">Transport</button><button class="r3-layer" type="button" data-layer="dist" aria-pressed="true">Distribució</button><button class="r3-layer" type="button" data-layer="cons" aria-pressed="true">Consum</button></div>
-<div class="map3d-row"><span class="r3-lab">Tecnologia</span><button class="r3-tech" type="button" data-tech="solar" aria-pressed="false">Solar</button><button class="r3-tech" type="button" data-tech="eolica" aria-pressed="false">Eòlica</button><button class="r3-tech" type="button" data-tech="hidraulica" aria-pressed="false">Hidràulica</button><button class="r3-tech" type="button" data-tech="nuclear" aria-pressed="false">Nuclear</button><button class="r3-tech" type="button" data-tech="gas" aria-pressed="false">Gas</button></div>
-<div class="map3d-read" id="r3-read"><div id="r3-bars" aria-live="polite"></div><p id="r3-msg"></p></div>
-<p class="map3d-note">Quantitats per tecnologia: dades reals d&#39;ENTSO-E (generació mitjana de cada hora de l&#39;1 al 18 de novembre, Espanya). Ubicació de les plantes, traçat de les línies i repartiment entre ciutats: il·lustratius, no a escala. L&#39;electricitat no «tria» camí; els punts només representen d&#39;on surt i on va l&#39;energia.</p>
-</div></div></div>
-<ul>
-<li><strong>Generació.</strong> Les plantes, amb la forma de cada tecnologia. La seva activitat canvia amb l'hora.</li>
-<li><strong>Transport.</strong> Les línies taronges d'alta tensió i les subestacions blaves.</li>
-<li><strong>Distribució.</strong> Les línies verdes que surten de la subestació de cada ciutat.</li>
-<li><strong>Consum.</strong> Habitatges (cubs clars) i fàbriques (amb xemeneia) a cada ciutat.</li>
-</ul>
-<h2 id="equilibrio">L'equilibri de cada segon</h2>
-<p>L'electricitat gairebé no s'emmagatzema, així que el que es genera ha de ser igual al que es consumeix a cada instant. Si es genera menys del que es consumeix, la freqüència de la xarxa (50 hertzs a Europa) baixa; si es genera més, puja. Red Eléctrica vigila aquest equilibri i ordena pujar o baixar la generació.</p>
-<p>Les màquines giratòries d'una central (turbines, alternadors) tenen inèrcia: es resisteixen a canviar de velocitat, i això dona uns segons de marge. La solar i les bateries connecten amb electrònica de potència i no tenen aquesta inèrcia física, tot i que poden aportar serveis de resposta ràpida si se'ls exigeix. A més de la freqüència cal controlar la tensió, que és una altra cosa: l'apagada d'abril del 2025 va mostrar que el control de la tensió importa tant com generar energia. Ho expliquem a l'<a href="/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/">article sobre l&#39;estat de la xarxa</a>.</p>
-<h2 id="quien">Qui fa què</h2>
-<ul>
-<li><strong>Red Eléctrica</strong> és l'operador del sistema i gestiona la xarxa de transport.</li>
-<li><strong>Les distribuïdores</strong> operen les xarxes locals de cada zona i estudien cada petició de connexió.</li>
-<li><strong>La CNMC</strong>, el regulador, fixa les regles d'accés i quant cobren les xarxes. El <strong>Ministeri per a la Transició Ecològica</strong> aprova la planificació de la xarxa de transport.</li>
-<li><strong>Les comercialitzadores</strong> et venen l'electricitat, però no són amos de la xarxa per on arriba.</li>
-</ul>
-<h2 id="problemas">On s'encalla avui</h2>
-<p>El major embús no és en generar, sinó en connectar. Segons BBVA Research, el 88 % dels nusos de distribució té menys d'1 MW lliure per a nous consums, i ampliar la xarxa en grans desenvolupaments triga de 5 a 8 anys. La planificació de la xarxa de transport fins al 2030, aprovada el 20 de novembre del 2026, preveu 17.142 milions d'euros d'inversió. I la CNMC ha creat permisos d'accés flexible per connectar consums i bateries on no hi ha capacitat ferma.</p>
-<div class="related">
-<a href="/ca/blog/falta-energia-per-construir-habitatge/"><b>Falta energia per construir habitatge? No: el que falta és xarxa</b>On és el coll d'ampolla de la xarxa local.</a>
-<a href="/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/"><b>Com deixa el PSOE la xarxa elèctrica nacional al següent govern?</b>L'estat del sistema a final del 2026.</a>
-</div>
-<p>Aquí és on una bateria pot ajudar: retalla els pics que més carreguen la xarxa local i, amb un permís d'accés flexible, pot connectar-se on no hi ha capacitat ferma. Els límits, a la <a href="/ca/com-funciona-l-electricitat/bateries/">pàgina de bateries</a>.</p>
-<div class="cta"><h3>Quant del teu consum cau a les hores cares?</h3><p>Amb la teva autorització descarreguem la teva corba de consum real de Datadis i, en una setmana, et diem quin resultat pots esperar, amb números: quant del teu consum cau a les hores cares, quant pagues pels pics i quina opció t&#39;encaixa. Si el cas no surt, també t&#39;ho diem. L&#39;auditoria no costa res i no hi ha inversió inicial.</p><a class="btn btn-flame" href="/#contacto">Sol·licitar l&#39;auditoria gratuïta</a></div>
-
-    </div>
-  </div>
-</article>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-logo">
-      <svg viewBox="0 0 100 100"><path fill="#ffb52e" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="#ffb52e" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="#ffb52e" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#0b141d" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
-      Vesta Energia
-    </div>
-    <div>Barcelona · <a href="/">vestaenergia.com</a> · <a href="/ca/blog/">Blog</a> · <a href="/ca/com-funciona-l-electricitat/">Guia</a></div>
-    <div>© 2026 Vesta Energia</div>
-  </div>
-</footer>
-<script type="module">
-import {initRed3D} from "/como-funciona-la-electricidad/red-3d.js";
-const cfg={"lang":"ca","mix":{"2026":{"bombeo":[944,825,722,692,674,680,951,1379,1441,835,454,407,354,335,403,555,852,1852,2544,2658,2684,2446,1812,1168],"carbon":[76,64,63,62,64,68,72,74,74,74,74,73,73,73,74,76,77,78,77,77,77,77,77,76],"eolica":[9765,9574,9424,9232,9152,9182,9161,9142,8933,8509,8454,8540,8738,8981,9163,9097,9239,9389,9806,10180,10538,10603,10648,10543],"gas":[7058,6715,6458,6299,6182,6295,7161,8043,7885,6162,4839,4246,4033,4053,4273,4689,5903,8171,9267,9496,9403,9069,8174,7225],"hidraulica":[1546,1403,1314,1256,1171,1257,1523,1960,1929,1408,1136,1059,983,989,1076,1267,1644,2389,3048,3207,3212,2760,2165,1709],"nuclear":[5968,5972,5976,5979,5983,5986,5988,5989,5990,5991,5964,5938,5937,5938,5938,5940,5943,5946,5948,5951,5956,5960,5962,5884],"otras":[763,761,755,750,747,752,759,764,764,745,716,691,685,691,701,710,734,761,792,826,812,782,775,751],"solar":[83,71,62,61,59,60,63,101,2359,8429,12124,13660,14423,14360,13792,12154,8649,2730,260,167,151,125,110,88]},"2025":{"bombeo":[800,467,300,226,198,212,476,1006,1204,568,162,102,84,69,74,91,232,1150,2219,2378,2336,2270,1847,1386],"carbon":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"eolica":[10306,10310,10237,10112,9959,10036,10144,10175,10129,9562,8719,8284,8390,8563,8677,8813,9269,9462,9407,9719,9890,9952,9887,9929],"gas":[5286,4981,4883,4836,4886,4929,5256,5936,6518,5812,5082,5052,4951,5063,5212,5469,5660,6890,8072,8102,7934,7491,6719,6231],"hidraulica":[2026,1752,1650,1580,1569,1605,1858,2251,2356,1776,1294,1122,1065,1069,1149,1236,1425,2221,3120,3627,3757,3668,3124,2535],"nuclear":[4684,4685,4687,4689,4692,4697,4706,4712,4715,4713,4687,4635,4633,4629,4630,4634,4643,4649,4644,4643,4650,4655,4660,4664],"otras":[708,706,700,698,692,697,701,697,697,673,653,654,654,655,654,659,667,691,716,723,726,729,726,725],"solar":[86,75,69,66,67,67,68,73,1158,6640,11386,13002,13729,13596,13179,12222,9590,3866,457,194,175,153,130,107]}},"t":{"play":"Reprodueix","pause":"Pausa","tech":{"solar":"Solar","eolica":"Eòlica","hidraulica":"Hidràulica i bombament","nuclear":"Nuclear","gas":"Gas"},"msgSol":"Al migdia la solar produeix el màxim i el gas baixa al seu mínim. La xarxa porta l'energia de les plantes del sud i el centre a les ciutats.","msgGas":"A la tarda i a la nit no hi ha sol: pugen el gas i l'aigua (hidràulica i bombament) per cobrir la demanda. L'eòlica i la nuclear continuen sostenint la base.","msgBase":"De matinada i a primera hora, la nuclear i l'eòlica sostenen gairebé tota la generació, amb gas i aigua completant."}};
-const root=document.getElementById("red3d");cfg.t.msgSol=cfg.t.msgSol;initRed3D(root,Object.assign(cfg,{t:Object.assign(cfg.t,{msgSol:cfg.t.msgSol})}));
-</script>
+    </a><span class="gtitle">Guia · Com funciona l&#39;electricitat</span><nav aria-label="Guia"><a href="/ca/com-funciona-l-electricitat/">Recorregut</a><a href="/ca/com-funciona-l-electricitat/xarxa-electrica/" aria-current="page">La xarxa</a><a href="/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/">Solar</a><a href="/ca/com-funciona-l-electricitat/bateries/">Bateries</a><span title="Eòlica, hidràulica i bombament, nuclear i cicle combinat">+4 aviat</span></nav><div class="langs" role="group" aria-label="Idioma"><a href="/como-funciona-la-electricidad/red-electrica/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a class="on" href="/ca/com-funciona-l-electricitat/xarxa-electrica/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div><a class="cta-s" href="/#contacto">Auditoria gratuïta</a></header>
+<main>
+<section class="hero2"><div class="wrap"><div class="crumbs"><a href="/">Inici</a> / <a href="/ca/com-funciona-l-electricitat/">Com funciona l'electricitat</a> / La xarxa elèctrica</div><div class="k">La xarxa</div><h1>Com funciona la xarxa elèctrica d'Espanya: de la central a casa teva o la teva fàbrica</h1><p class="lede">L'electricitat gairebé no s'emmagatzema: es genera en el mateix instant en què es consumeix. Perquè arribi de la central a casa teva o a la teva fàbrica cal una xarxa amb diversos esglaons de tensió i un equilibri vigilat cada segon.</p></div></section>
+<section class="sec" id="volt-sec"><div class="wrap"><div class="k">Per què hi ha esglaons</div><h2>Puja la tensió, baixen les pèrdues</h2>
+      <div class="prose"><p>Pensa en una canonada. Per portar molta aigua lluny, el més eficient és fer-ho a molta pressió per un tub relativament fi; per arribar a una aixeta, baixes la pressió. L&#39;electricitat s&#39;hi assembla: la potència és tensió per corrent, i les pèrdues en els cables creixen amb el <b>quadrat del corrent</b>. Per moure la mateixa potència, com més tensió, menys corrent i moltes menys pèrdues. Per això la xarxa té esglaons.</p></div>
+      <div class="lab2" id="volt"><div class="ctl"><h3>Prova-ho</h3><p>La mateixa potència, el mateix cable. Puja la tensió i mira què passa amb el corrent i amb el que es perd pel camí.</p>
+      <div class="field"><label for="v-in"><span>Tensió (vegades la inicial)</span><output id="v-out"></output></label><input type="range" id="v-in" min="1" max="20" step="1" value="1"></div><div class="say" id="v-say" aria-live="polite"></div></div>
+      <div class="viz"><svg viewBox="0 0 420 110" role="img" aria-label="Un cable entre la central i la ciutat: com més prim, menys corrent"><text x="8" y="22" class="ax" style="font-size:12px">Central</text><text x="412" y="22" text-anchor="end" class="ax" style="font-size:12px">Ciutat</text><line id="v-pipe" x1="14" y1="64" x2="406" y2="64" stroke="#ffb52e" stroke-linecap="round" stroke-width="39"/></svg>
+      <div class="vbars"><div class="vb"><div class="t"><span>Corrent pel cable</span><output id="v-oi"></output></div><div class="bar"><b id="v-i" style="background:#ffb52e"></b></div></div>
+      <div class="vb"><div class="t"><span>Pèrdues pel camí</span><output id="v-ol"></output></div><div class="bar"><b id="v-l" style="background:#ff6b6b"></b></div></div></div></div></div>
+      <p class="src">Esquema físic simplificat (pèrdues = resistència × corrent², amb la mateixa potència transportada i el mateix cable). Els percentatges són relatius al punt de partida, no valors d&#39;una línia real.</p>
+      <ol class="stepl"><li><div><b>Generació</b><span>Les plantes produeixen l&#39;electricitat. Les grans en pugen la tensió amb transformadors per injectar-la a la xarxa de transport.</span></div></li><li><div><b>Transport, 220 i 400 kV</b><span>Uneix les centrals amb les grans zones de consum. A Espanya té 46.155 km de circuits i el gestiona Red Eléctrica, que també és l&#39;operador del sistema.</span></div></li><li><div><b>Subestacions</b><span>Són els nusos: allà es connecten línies i es baixa la tensió. Les de la xarxa de transport sumen 99.071 MVA de capacitat de transformació.</span></div></li><li><div><b>Distribució</b><span>Xarxes locals que porten l&#39;electricitat fins a cada consumidor. Cada zona té la seva distribuïdora, que decideix si hi ha espai per a un consum nou.</span></div></li><li><div><b>Consum</b><span>Un habitatge rep 230 volts. Una fàbrica gran sol connectar-se a desenes de milers de volts i baixa la tensió amb els seus propis transformadors.</span></div></li></ol>
+      <p class="src">Dades de la xarxa de transport: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a>. Els nivells de 220 i 400 kV i els 230 V d&#39;un habitatge són els habituals a Espanya. Vols veure-ho al mapa? <a href="/ca/com-funciona-l-electricitat/#story">Torna al recorregut</a>.</p></div></section>
+<section class="sec alt" id="bal-sec"><div class="wrap"><div class="k">L&#39;equilibri</div><h2>La balança de cada segon</h2>
+      <div class="prose"><p>L&#39;electricitat gairebé no s&#39;emmagatzema, així que el que es genera ha de ser igual al que es consumeix a cada instant. Si falta generació, la freqüència de la xarxa (50 hertzs a Europa) baixa; si en sobra, puja. Red Eléctrica vigila aquest equilibri i ordena pujar o baixar la generació.</p></div>
+      <div class="lab2" id="bal"><div class="ctl"><h3>Trenca l&#39;equilibri</h3><div class="field"><label for="b-in"><span>Generació respecte al consum</span><output id="b-out"></output></label><input type="range" id="b-in" min="-10" max="10" step="1" value="0"></div><div class="say" id="b-say" aria-live="polite"></div></div>
+      <div class="viz"><svg viewBox="0 0 400 250" role="img" aria-label="Mesurador de freqüència: l&#39;agulla marca 50 hertzs en equilibri i es desplaça si sobra o falta generació"><path d="M40 190 A160 160 0 0 1 360 190" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/><path d="M181 33 A160 160 0 0 1 219 33" fill="none" stroke="#51cf66" stroke-width="16"/><g id="b-needle" transform="rotate(0 200 190)"><line x1="200" y1="190" x2="200" y2="62" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><circle cx="200" cy="190" r="11" fill="#ffb52e"/><text id="b-val" x="200" y="232" text-anchor="middle" style="font:600 22px var(--f-mono)">50 Hz</text><text x="40" y="214" class="ax" style="font-size:12px">falta generació</text><text x="360" y="214" text-anchor="end" class="ax" style="font-size:12px">sobra generació</text></svg></div></div>
+      <div class="prose" style="margin-top:28px"><p>Les màquines giratòries d&#39;una central (turbines, alternadors) tenen <b>inèrcia</b>: es resisteixen a canviar de velocitat, i això dona uns segons de marge. La solar i les bateries connecten amb electrònica de potència i no tenen aquesta inèrcia física, tot i que poden aportar serveis de resposta ràpida si se&#39;ls exigeix. A més de la freqüència cal controlar la <b>tensió</b>, que és una altra cosa: l&#39;apagada d&#39;abril del 2025 va mostrar que controlar la tensió importa tant com generar energia. Ho expliquem a l&#39;<a href="/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/">article sobre l&#39;estat de la xarxa</a>.</p></div>
+      <p class="src">El mesurador és un esquema per entendre la idea, no una simulació de la xarxa real.</p></div></section>
+<section class="sec" id="quien"><div class="wrap"><div class="k">Qui fa què</div><h2>Quatre papers diferents</h2>
+      <div class="cards3"><div class="cardb"><b>Red Eléctrica</b><span>Operador del sistema i gestor de la xarxa de transport.</span></div><div class="cardb"><b>Distribuïdores</b><span>Operen les xarxes locals de cada zona i estudien cada petició de connexió.</span></div><div class="cardb"><b>CNMC i Ministeri</b><span>La CNMC, el regulador, fixa les regles d&#39;accés i el que cobren les xarxes. El Ministeri per a la Transició Ecològica aprova la planificació de la xarxa de transport.</span></div><div class="cardb"><b>Comercialitzadores</b><span>Et venen l&#39;electricitat, però no són amos de la xarxa per on arriba.</span></div></div></div></section>
+<section class="sec alt" id="atasco"><div class="wrap"><div class="k">On s&#39;encalla avui</div><h2>L&#39;embús no és en generar, és en connectar</h2>
+      <div class="tiles"><div class="tile" style="--c:#ff8787"><div class="u"></div><div class="n">88<small>%</small></div><p>dels nusos de distribució té menys d&#39;1 MW lliure per a nous consums (BBVA Research).</p></div><div class="tile" style="--c:#ffb52e"><div class="u"></div><div class="n">5–8<small>anys</small></div><p>triga ampliar la xarxa en grans desenvolupaments (BBVA Research).</p></div><div class="tile" style="--c:#4dabf7"><div class="u"></div><div class="n">17.142<small>M€</small></div><p>d&#39;inversió preveu la planificació de la xarxa de transport fins al 2030, aprovada el 20 de novembre del 2026.</p></div></div>
+      <div class="prose"><p>A més, la CNMC ha creat permisos d&#39;<b>accés flexible</b> per connectar consums i bateries on no hi ha capacitat ferma. I és aquí on una bateria pot ajudar: retalla els pics que més carreguen la xarxa local. Els límits, a la <a href="/ca/com-funciona-l-electricitat/bateries/">pàgina de bateries</a>.</p></div>
+      <div class="cards3"><a class="cardb" href="/ca/blog/falta-energia-per-construir-habitatge/"><b>Falta energia per construir habitatge? No: el que falta és xarxa</b><span>On és el coll d&#39;ampolla de la xarxa local.</span></a><a class="cardb" href="/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/"><b>Com deixa el PSOE la xarxa elèctrica nacional al següent govern?</b><span>L&#39;estat del sistema a final del 2026.</span></a></div></div></section>
+<section class="cta2"><div class="wrap"><h2>Quant del teu consum cau a les hores cares?</h2><p>Amb la teva autorització descarreguem la teva corba de consum real de Datadis i, en una setmana, et diem quin resultat pots esperar, amb números: quant del teu consum cau a les hores cares, quant pagues pels pics i quina opció t&#39;encaixa. Si el cas no surt, també t&#39;ho diem. L&#39;auditoria no costa res i no hi ha inversió inicial.</p><a class="btn" href="/#contacto">Sol·licitar l&#39;auditoria gratuïta</a></div></section>
+</main>
+<footer class="gf"><div class="wrap"><span>© 2026 Vesta Energia · Barcelona</span><span><a href="/">vestaenergia.com</a> · <a href="/ca/blog/">Blog</a> · <a href="/ca/com-funciona-l-electricitat/">Guia</a></span></div></footer>
+<script type="application/json" id="g-cfg">{"lang":"ca","page":"red","t":{"map":{"play":"Reprodueix","pause":"Pausa","tech":{"solar":"Solar","eolica":"Eòlica","hidraulica":"Hidràulica i bombament","nuclear":"Nuclear","gas":"Gas"},"msgSol":"Al migdia mana la solar i el gas baixa al seu mínim.","msgGas":"Quan cau el sol pugen el gas i l'aigua per cobrir la demanda.","msgBase":"De matinada, la nuclear i l'eòlica sostenen gairebé tot."},"more":"Veure la pàgina","soon":"Pròximament","prof":"Un dia mitjà de novembre del 2026, hora a hora (arrossega per recórrer-lo)","ofgen":"de la generació","bat":{"cap":"Potència instal·lada de bateries a Espanya","y25":"Finals del 2025","n26":"Novembre del 2026","alt":"Bateries a Espanya: 96 MW a finals del 2025 i uns 306 MW al novembre del 2026","read":"Red Eléctrica; la xifra del 2026 la recull AleaSoft (cita d'un tercer).","chartalt":"Consum d'una fàbrica d'exemple al llarg del dia, amb i sense bateria. Amb bateria, el pic baixa.","l0":"Sense bateria","l1":"Amb bateria","none":"Amb aquesta bateria el pic no baixa: és massa petita per a aquest consum.","res":"El pic que prens de la xarxa baixa de <b>{p0} kW<\/b> a <b>{p1} kW<\/b> (−{r} %). És una fàbrica inventada: el que això valgui en euros depèn del teu contracte i dels teus peatges."},"gapnames":{"nuclear":"Nuclear","eolica":"Eòlica","solar":"Solar","hidra":"Hidràulica i bombament","gas":"Gas"},"gapalt":"Generació d'Espanya per hora en un dia mitjà de novembre del 2026, apilada per tecnologia. La zona vermella és el que falta en treure tecnologies.","gapline":"El que hi havia (generació total)","gap0":"Amb totes les peces, la generació cobreix cada hora. <b>Treu-ne una<\/b> i mira aparèixer el buit vermell.","gap1":"Sense <b>{off}<\/b>, la generació es queda curta: el major buit és de <b>{gw} GW<\/b> a les <b>{h}<\/b>, i falta el <b>{pct} %<\/b> de l'energia del dia. Caldria importar-la, treure-la d'un emmagatzematge o consumir menys.","v":{"s1":"Amb la tensió de partida, el corrent és el 100 % i les pèrdues també. <b>Puja la tensió.<\/b>","sN":"Amb <b>{m} vegades<\/b> més tensió, la mateixa potència viatja amb el <b>{i} %<\/b> del corrent. Com que les pèrdues depenen del quadrat del corrent, cauen al <b>{l} %<\/b>."},"bal":{"ok":"<b>Equilibri.<\/b> La freqüència es manté en 50 Hz. És el que Red Eléctrica busca cada segon.","low":"Es genera <b>menys<\/b> del que es consumeix: la freqüència baixa. Cal pujar generació (o baixar consum) de seguida. Les màquines giratòries frenen la caiguda uns segons amb la seva inèrcia.","high":"Es genera <b>més<\/b> del que es consumeix: la freqüència puja. Cal baixar generació, pujar consum o guardar l'excés.","lowv":"Baixa de 50 Hz","highv":"Puja de 50 Hz"},"sol":{"night":"De nit no hi ha producció: els electrons no es mouen.","mid":"Amb el sol baix, el panell en produeix una part. Els electrons comencen a circular.","noon":"Cap al migdia el panell dona el màxim. És quan més energia sobra i més cau el preu del mercat."}},"techs":[],"mix":{"2026":{"bombeo":[944,825,722,692,674,680,951,1379,1441,835,454,407,354,335,403,555,852,1852,2544,2658,2684,2446,1812,1168],"carbon":[76,64,63,62,64,68,72,74,74,74,74,73,73,73,74,76,77,78,77,77,77,77,77,76],"eolica":[9765,9574,9424,9232,9152,9182,9161,9142,8933,8509,8454,8540,8738,8981,9163,9097,9239,9389,9806,10180,10538,10603,10648,10543],"gas":[7058,6715,6458,6299,6182,6295,7161,8043,7885,6162,4839,4246,4033,4053,4273,4689,5903,8171,9267,9496,9403,9069,8174,7225],"hidraulica":[1546,1403,1314,1256,1171,1257,1523,1960,1929,1408,1136,1059,983,989,1076,1267,1644,2389,3048,3207,3212,2760,2165,1709],"nuclear":[5968,5972,5976,5979,5983,5986,5988,5989,5990,5991,5964,5938,5937,5938,5938,5940,5943,5946,5948,5951,5956,5960,5962,5884],"otras":[763,761,755,750,747,752,759,764,764,745,716,691,685,691,701,710,734,761,792,826,812,782,775,751],"solar":[83,71,62,61,59,60,63,101,2359,8429,12124,13660,14423,14360,13792,12154,8649,2730,260,167,151,125,110,88]}}}</script>
+<script type="module" src="/como-funciona-la-electricidad/guia.js"></script>
 <script>try{localStorage.setItem('vesta-lang','ca')}catch(e){}</script>
 </body>
 </html>

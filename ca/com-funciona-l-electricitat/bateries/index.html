@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/">
 <link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#101c29">
+<meta name="theme-color" content="#060c13">
 <meta property="og:title" content="Com funciona una bateria d'emmagatzematge i què aporta a la xarxa">
 <meta property="og:description" content="Com funciona un sistema de bateries (BESS): cel·les, inversor i control; per a què serveix, els seus límits i quantes n'hi ha a Espanya.">
 <meta property="og:type" content="article">
@@ -25,9 +25,9 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/como-funciona-la-electricidad/guia.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"Com funciona una bateria d'emmagatzematge i què aporta a la xarxa","description":"Com funciona un sistema de bateries (BESS): cel·les, inversor i control; per a què serveix, els seus límits i quantes n'hi ha a Espanya.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"ca-ES","author":{"@type":"Person","name":"Juan Luis Serna García","jobTitle":"Consultor de almacenamiento energético","url":"https://vestaenergia.com/"},"publisher":{"@type":"Organization","name":"Vesta Energia","url":"https://vestaenergia.com/","logo":{"@type":"ImageObject","url":"https://vestaenergia.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/"}}
 </script>
@@ -36,112 +36,34 @@
 </script>
 </head>
 <body>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="logo" href="/">
+<div class="gprog" aria-hidden="true"></div><header class="gh"><a class="logo" href="/">
       <svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs><path fill="url(#lg)" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="url(#lg)" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="url(#lg)" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#fff" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
       Vesta<span style="color:var(--flame)">.</span>
-    </a>
-    <div class="nav-links">
-      <a class="nav-item" href="/#solucion">Solució</a>
-      <a class="nav-item" href="/#como">Com funciona</a>
-      <a class="nav-item" href="/#sectores">Sectors</a>
-      <a class="nav-item" href="/ca/com-funciona-l-electricitat/" aria-current="page">Guia</a>
-      <a class="nav-item" href="/ca/blog/">Blog</a>
-      <div class="lang-switch" role="group" aria-label="Idioma"><a href="/como-funciona-la-electricidad/baterias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a class="active" aria-current="true" href="/ca/com-funciona-l-electricitat/bateries/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div>
-      <a class="btn btn-flame btn-sm" href="/#contacto">Auditoria<span class="xs-hide"> gratuïta</span></a>
-    </div>
-  </div>
-</nav><article class="article guide">
-  <div class="article-inner">
-    <div class="crumb"><a href="/">Inici</a> › <a href="/ca/com-funciona-l-electricitat/">Com funciona l'electricitat</a> › Bateries</div>
-    <span class="eyebrow">Guia</span>
-    <h1>Com funciona una bateria d'emmagatzematge i què aporta a la xarxa</h1>
-    <p class="lede">Una bateria no genera electricitat: la guarda quan sobra o és barata i la torna quan falta o és cara. En una xarxa amb molta solar i vent, aquesta capacitat de moure energia en el temps val cada cop més.</p>
-    <div class="byline">
-      <span>Per Juan Luis Serna García</span> · <span>2 de desembre de 2026</span> · <span>4 min de lectura</span>
-    </div>
-
-    <div class="article-body">
-
-<ul class="guide-nav">
-<li><a href="/ca/com-funciona-l-electricitat/">Inici de la guia</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/xarxa-electrica/">La xarxa elèctrica</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/">Solar fotovoltaica</a></li>
-<li><a href="/ca/com-funciona-l-electricitat/bateries/" aria-current="page">Bateries</a></li>
-<li><span title="Pròximament">Eòlica · pròximament</span></li>
-<li><span title="Pròximament">Hidràulica i bombament · pròximament</span></li>
-<li><span title="Pròximament">Nuclear · pròximament</span></li>
-<li><span title="Pròximament">Cicle combinat (gas) · pròximament</span></li>
-</ul>
-<h2 id="como">Què hi ha a dins i com funciona</h2>
-<figure><div class="chart"><svg class="flow" viewBox="0 0 800 116" role="img" aria-label="Esquema: l&#39;electricitat entra per l&#39;inversor, es guarda a les cel·les i torna a sortir per l&#39;inversor quan cal.">
-<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7c8f"/></marker></defs>
-<rect x="10.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#2e6bb0" stroke-width="3"/>
-<text class="lab" x="92.5" y="40" text-anchor="middle">Xarxa o solar</text>
-<text class="sub" x="92.5" y="62" text-anchor="middle">Electricitat</text>
-<text class="sub" x="92.5" y="78" text-anchor="middle">que sobra o és barata</text>
-<path d="M181.0 58.0H209.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="215.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#1d2f45" stroke-width="3"/>
-<text class="lab" x="297.5" y="40" text-anchor="middle">Inversor (PCS)</text>
-<text class="sub" x="297.5" y="62" text-anchor="middle">Converteix entre</text>
-<text class="sub" x="297.5" y="78" text-anchor="middle">altern i continu</text>
-<path d="M386.0 58.0H414.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="420.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#12b886" stroke-width="3"/>
-<text class="lab" x="502.5" y="40" text-anchor="middle">Bateria</text>
-<text class="sub" x="502.5" y="62" text-anchor="middle">Cel·les de liti</text>
-<text class="sub" x="502.5" y="78" text-anchor="middle">i control (BMS)</text>
-<path d="M591.0 58.0H619.0" stroke="#6b7c8f" stroke-width="2.5" fill="none" marker-end="url(#fa)"/>
-<rect x="625.0" y="10" width="165.0" height="96" rx="12" fill="#fff" stroke="#2f7d3e" stroke-width="3"/>
-<text class="lab" x="707.5" y="40" text-anchor="middle">Consum o xarxa</text>
-<text class="sub" x="707.5" y="62" text-anchor="middle">Retorna</text>
-<text class="sub" x="707.5" y="78" text-anchor="middle">quan cal</text>
-</svg></div><figcaption><em>Un sistema de bateries (BESS).</em> Esquema simplificat. Un programa de control (EMS) decideix quan carregar i descarregar.</figcaption></figure>
-<ol class="steps">
-<li><div><b>Les cel·les guarden energia química</b><span>En carregar, els ions de liti es mouen d'un elèctrode a un altre i guarden l'energia. En descarregar, fan el camí invers i els electrons surten pel circuit. Per a emmagatzematge fix, les més habituals avui són de liti-ferrofosfat (LFP).</span></div></li>
-<li><div><b>El BMS vigila cada cel·la</b><span>El sistema de gestió de la bateria controla tensió, temperatura i estat de càrrega de cada cel·la, i les protegeix de treballar fora dels seus límits.</span></div></li>
-<li><div><b>L'inversor connecta amb la xarxa</b><span>La bateria emmagatzema corrent continu i la xarxa fa servir altern. L'inversor (PCS) converteix en els dos sentits i fixa amb quina potència es carrega o es descarrega.</span></div></li>
-<li><div><b>L'EMS decideix quan</b><span>Un programa mira preus, consum i regles de la xarxa, i ordena carregar o descarregar per complir l'objectiu: retallar un pic, aprofitar l'excedent solar o donar suport.</span></div></li>
-</ol>
-<p>Per entendre les xifres: la potència (MW) és quant pot lliurar alhora; la capacitat (MWh) és quanta energia guarda. Una bateria d'1 MW i 2 MWh pot lliurar 1 MW durant 2 hores.</p>
-<h2 id="usos">Per a què serveix</h2>
-<ul>
-<li><strong>Moure energia en el temps.</strong> Carregar quan sobra o és barata (el migdia solar) i descarregar quan és cara (la tarda i la nit).</li>
-<li><strong>Retallar pics de potència.</strong> Reduir la potència màxima que una instal·lació pren de la xarxa.</li>
-<li><strong>Donar suport.</strong> Mantenir en funcionament una càrrega crítica si falla el subministrament.</li>
-<li><strong>Connectar-se on la xarxa és plena.</strong> Amb un permís d'accés flexible, una bateria pot connectar-se encara que no hi hagi capacitat ferma, acceptant que la distribuïdora en limiti la potència en moments de congestió.</li>
-</ul>
-<h2 id="pros">Avantatges i límits</h2>
-<div class="pc2"><div class="box ok"><h3>Avantatges</h3><ul><li>Resposta ràpida: de zero a plena potència en fraccions de segon.</li><li>Modular: s'amplia afegint contenidors.</li><li>No emet en operar i no necessita combustible.</li><li>Complementa la solar i l'eòlica: guarda el que sobra per quan falta.</li></ul></div><div class="box ko"><h3>Límits</h3><ul><li>Duren hores, no dies: serveixen per moure energia durant el dia, no per cobrir setmanes sense sol i vent.</li><li>No generen: guarden. Es perd una part de l'energia en carregar i descarregar.</li><li>Les cel·les es degraden amb l'ús i amb els anys.</li><li>Exigeixen protecció contra incendis i un bon disseny, i la seva rendibilitat depèn de regles i preus que canvien.</li></ul></div></div>
-<p>Una bateria no substitueix la xarxa: BBVA Research recomana impulsar l'emmagatzematge i la flexibilitat, però no com a substitut de l'ampliació de la xarxa. I la resolució de la CNMC sobre accés flexible no fixa cap preu, peatge ni compensació per a qui accepta una limitació.</p>
-<div class="spain"><h3>Les bateries a Espanya</h3><ul>
-<li><strong>96 MW</strong> a finals del 2025, segons Red Eléctrica, i uns <strong>306 MW</strong> al novembre del 2026, segons dades de Red Eléctrica recollides per AleaSoft. És una cita d'un tercer, no una xifra publicada pel Govern.</li>
-<li>El bombament suma <strong>3.331 MW</strong>: les bateries són encara menys d'una desena part.</li>
-<li>Els projectes de bateries amb accés a la xarxa concedit sumen <strong>35,2 GW</strong>, i uns altres 14,7 GW esperen permís. Que es construeixin depèn de la connexió, la seguretat i el finançament.</li>
-</ul><p style="margin:10px 0 0;font-size:.85rem;color:#c2d0de">Fonts: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a> i <a href="https://elperiodicodelaenergia.com/el-almacenamiento-con-baterias-en-espana-afronta-nuevos-retos-conexion-a-la-red-seguridad-y-financiacionacion" rel="noopener">El Periódico de la Energía</a> (18 de novembre del 2026); accés flexible: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17571" rel="noopener">BOE-A-2026-17571</a>.</p></div>
-<h2 id="empresa">I per a una empresa</h2>
-<p>Per a una empresa, el que importa és quant del seu consum cau a les hores cares i quanta potència demana als seus pics. Amb això es pot estimar què faria una bateria en el seu cas. Amb dades públiques no es pot calcular quant estalviaria una empresa concreta: depèn del seu consum, el seu contracte i del que accepti la seva distribuïdora. En el model Energy as a Service (EaaS), l'actiu el finança un fons i el pagament s'integra en l'operació.</p>
-<div class="related">
-<a href="/ca/blog/quant-emmagatzematge-hi-ha-a-espanya/"><b>Espanya té menys bateries de les que et penses: el 0,76 % del que consumeix el seu dia més carregat</b>Quantes bateries hi ha i què falta.</a>
-<a href="/ca/blog/mercat-de-capacitat-empreses/"><b>Una bateria a la teva empresa podrà cobrar per estar disponible, però gairebé mai sola</b>Què pot cobrar una bateria.</a>
-<a href="/ca/blog/bateria-magatzem-frigorific/"><b>Què guanya un magatzem frigorífic amb una bateria, del segur al possible</b>Un cas real, del segur al possible.</a>
-</div>
-<div class="cta"><h3>Quant del teu consum cau a les hores cares?</h3><p>Amb la teva autorització descarreguem la teva corba de consum real de Datadis i, en una setmana, et diem quin resultat pots esperar, amb números: quant del teu consum cau a les hores cares, quant pagues pels pics i quina opció t&#39;encaixa. Si el cas no surt, també t&#39;ho diem. L&#39;auditoria no costa res i no hi ha inversió inicial.</p><a class="btn btn-flame" href="/#contacto">Sol·licitar l&#39;auditoria gratuïta</a></div>
-
-    </div>
-  </div>
-</article>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-logo">
-      <svg viewBox="0 0 100 100"><path fill="#ffb52e" d="M50 4a30 30 0 0 0-17 54.6c3.4 2.4 5.5 6.3 5.5 10.4v2h23v-2c0-4.1 2.1-8 5.5-10.4A30 30 0 0 0 50 4Z"/><rect fill="#ffb52e" x="39" y="76" width="22" height="7" rx="3.5"/><rect fill="#ffb52e" x="42" y="88" width="16" height="7" rx="3.5"/><path fill="#0b141d" d="M55 20 40 44h9l-5 20 16-26h-9l4-18z"/></svg>
-      Vesta Energia
-    </div>
-    <div>Barcelona · <a href="/">vestaenergia.com</a> · <a href="/ca/blog/">Blog</a> · <a href="/ca/com-funciona-l-electricitat/">Guia</a></div>
-    <div>© 2026 Vesta Energia</div>
-  </div>
-</footer>
+    </a><span class="gtitle">Guia · Com funciona l&#39;electricitat</span><nav aria-label="Guia"><a href="/ca/com-funciona-l-electricitat/">Recorregut</a><a href="/ca/com-funciona-l-electricitat/xarxa-electrica/">La xarxa</a><a href="/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/">Solar</a><a href="/ca/com-funciona-l-electricitat/bateries/" aria-current="page">Bateries</a><span title="Eòlica, hidràulica i bombament, nuclear i cicle combinat">+4 aviat</span></nav><div class="langs" role="group" aria-label="Idioma"><a href="/como-funciona-la-electricidad/baterias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('vesta-lang','es')}catch(e){}">ES</a><a class="on" href="/ca/com-funciona-l-electricitat/bateries/" hreflang="ca" lang="ca" onclick="try{localStorage.setItem('vesta-lang','ca')}catch(e){}">CA</a></div><a class="cta-s" href="/#contacto">Auditoria gratuïta</a></header>
+<main>
+<section class="hero2"><div class="wrap"><div class="crumbs"><a href="/">Inici</a> / <a href="/ca/com-funciona-l-electricitat/">Com funciona l'electricitat</a> / Bateries</div><div class="k">Bateries</div><h1>Com funciona una bateria d'emmagatzematge i què aporta a la xarxa</h1><p class="lede">Una bateria no genera electricitat: la guarda quan sobra o és barata i la torna quan falta o és cara. En una xarxa amb molta solar i vent, aquesta capacitat de moure energia en el temps val cada cop més.</p></div></section>
+<section class="sec" id="dentro"><div class="wrap"><div class="k">Què hi ha a dins</div><h2>Quatre peces dins d&#39;un contenidor</h2>
+      <div class="lab2" data-blk><div class="viz"><svg viewBox="0 0 480 215" role="img" aria-label="Esquema d&#39;un sistema de bateries: l&#39;electricitat entra per l&#39;inversor, es guarda a les cel·les i un programa de control decideix quan carregar i descarregar"><g class="blk"><path class="arr" d="M150 55 H175"/><path class="arr" d="M305 55 H330"/><path class="arr" d="M240 90 V120" stroke-dasharray="4 4"/><path class="pulse" d="M150 55 H175 M305 55 H330"/><g data-hl="1" tabindex="0"><rect x="20" y="20" width="130" height="70" rx="12"/><text x="85.0" y="48" text-anchor="middle">Xarxa o solar</text><text class="s" x="85.0" y="66" text-anchor="middle">Electricitat que</text><text class="s" x="85.0" y="79" text-anchor="middle">sobra o és barata</text></g><g data-hl="2" tabindex="0"><rect x="175" y="20" width="130" height="70" rx="12"/><text x="240.0" y="48" text-anchor="middle">Inversor (PCS)</text><text class="s" x="240.0" y="66" text-anchor="middle">Converteix entre</text><text class="s" x="240.0" y="79" text-anchor="middle">altern i continu</text></g><g data-hl="3" tabindex="0"><rect x="330" y="20" width="130" height="70" rx="12"/><text x="395.0" y="48" text-anchor="middle">Cel·les i BMS</text><text class="s" x="395.0" y="66" text-anchor="middle">Liti i control</text><text class="s" x="395.0" y="79" text-anchor="middle">de cada cel·la</text></g><g data-hl="4" tabindex="0"><rect x="175" y="120" width="130" height="70" rx="12"/><text x="240.0" y="148" text-anchor="middle">EMS</text><text class="s" x="240.0" y="166" text-anchor="middle">Decideix quan</text><text class="s" x="240.0" y="179" text-anchor="middle">carregar i descarregar</text></g></g></svg></div><ol class="stepl" style="margin:0"><li data-hl="3" class="hot"><div><b>Les cel·les guarden energia química</b><span>En carregar, els ions de liti es mouen d&#39;un elèctrode a un altre i guarden l&#39;energia; en descarregar, fan el camí invers. Per a emmagatzematge fix, les més habituals avui són de liti-ferrofosfat (LFP).</span></div></li><li data-hl="3" class="hot"><div><b>El BMS vigila cada cel·la</b><span>El sistema de gestió de la bateria controla tensió, temperatura i estat de càrrega, i protegeix les cel·les de treballar fora dels seus límits.</span></div></li><li data-hl="2" class="hot"><div><b>L&#39;inversor connecta amb la xarxa</b><span>La bateria guarda corrent continu i la xarxa fa servir altern. L&#39;inversor (PCS) converteix en els dos sentits i fixa amb quina potència es carrega o es descarrega.</span></div></li><li data-hl="4" class="hot"><div><b>L&#39;EMS decideix quan</b><span>Un programa mira preus, consum i regles de la xarxa, i ordena carregar o descarregar per complir l&#39;objectiu: retallar un pic, aprofitar l&#39;excedent solar o donar suport.</span></div></li></ol></div>
+      <div class="prose" style="margin-top:26px"><p>Per entendre les xifres: la <b>potència</b> (MW) és quant pot lliurar alhora; la <b>capacitat</b> (MWh) és quanta energia guarda. Una bateria d&#39;1 MW i 2 MWh pot lliurar 1 MW durant 2 hores.</p></div></div></section>
+<section class="sec alt" id="pico"><div class="wrap"><div class="k">Prova-ho</div><h2>Retalla el pic d&#39;una fàbrica</h2>
+      <p class="intro">Moltes empreses paguen per la potència màxima que prenen de la xarxa, encara que només la facin servir unes hores. Una bateria pot aportar aquesta punta en lloc de la xarxa. Tria’n la mida i mira quant baixa el pic en una fàbrica d&#39;exemple.</p>
+      <div class="lab2" id="bat"><div class="ctl"><div class="field"><label for="bt-p"><span>Potència de la bateria</span><output id="bt-po"></output></label><input type="range" id="bt-p" min="0" max="500" step="25" value="250"></div><div class="field"><label for="bt-e"><span>Energia que guarda</span><output id="bt-eo"></output></label><input type="range" id="bt-e" min="0" max="2000" step="100" value="1000"></div><div class="say" id="bt-say" aria-live="polite"></div></div>
+      <div class="viz"><div id="bt-chart"></div><div class="legend"><span><i style="background:#93a4b7"></i>Consum sense bateria (kW)</span><span><i style="background:#ffb52e"></i>El que prens de la xarxa amb bateria</span></div></div></div>
+      <p class="src">Exemple il·lustratiu: fàbrica inventada amb un pic de 1.000 kW al matí i un altre a la tarda. La bateria carrega quan hi ha marge i descarrega per mantenir el topall més baix possible, amb un 90 % de rendiment en carregar. No és una previsió d&#39;estalvi: això depèn del teu consum real, el teu contracte i els teus peatges.</p></div></section>
+<section class="sec" id="usos"><div class="wrap"><div class="k">Per a què serveix</div><h2>Quatre usos, i els seus límits</h2>
+      <ul class="prose" style="list-style:none;margin:0 0 8px"><li style="margin-bottom:12px"><b>Moure energia en el temps.</b> Carregar quan sobra o és barata (el migdia solar) i descarregar quan és cara (la tarda i la nit).</li><li style="margin-bottom:12px"><b>Retallar pics de potència.</b> Reduir la potència màxima que una instal·lació pren de la xarxa.</li><li style="margin-bottom:12px"><b>Donar suport.</b> Mantenir en funcionament una càrrega crítica si falla el subministrament.</li><li style="margin-bottom:12px"><b>Connectar-se on la xarxa és plena.</b> Amb un permís d&#39;accés flexible, una bateria pot connectar-se encara que no hi hagi capacitat ferma, acceptant que la distribuïdora en limiti la potència en moments de congestió.</li></ul>
+      <div class="pc2"><div class="box ok"><h3>Avantatges</h3><ul><li>Resposta ràpida: de zero a plena potència en fraccions de segon.</li><li>Modular: s&#39;amplia afegint contenidors.</li><li>No emet en operar i no necessita combustible.</li><li>Complementa la solar i l&#39;eòlica: guarda el que sobra per quan falta.</li></ul></div><div class="box ko"><h3>Límits</h3><ul><li>Duren hores, no dies: serveixen per moure energia dins del dia, no per cobrir setmanes sense sol i vent.</li><li>No generen: guarden. Es perd una part de l&#39;energia en carregar i descarregar.</li><li>Les cel·les es degraden amb l&#39;ús i amb els anys.</li><li>Exigeixen protecció contra incendis i un bon disseny, i la seva rendibilitat depèn de regles i preus que canvien.</li></ul></div></div>
+      <div class="prose"><p>Una bateria no substitueix la xarxa: BBVA Research recomana impulsar l&#39;emmagatzematge i la flexibilitat, però no com a substitut de l&#39;ampliació de la xarxa. I la resolució de la CNMC sobre accés flexible no fixa cap preu, peatge ni compensació per a qui accepta una limitació.</p></div></div></section>
+<section class="sec alt" id="espana"><div class="wrap"><div class="k">Les bateries a Espanya</div><h2>Encara poques, i moltes esperant</h2>
+      <div class="tiles"><div class="tile" style="--c:#38d9a9"><div class="u"></div><div class="n">96<small>MW</small></div><p>a finals del 2025, segons Red Eléctrica.</p></div><div class="tile" style="--c:#38d9a9"><div class="u"></div><div class="n">≈306<small>MW</small></div><p>al novembre del 2026, segons dades de Red Eléctrica recollides per AleaSoft. És una cita d&#39;un tercer, no una xifra del Govern.</p></div><div class="tile" style="--c:#228be6"><div class="u"></div><div class="n">3.331<small>MW</small></div><p>de bombament: les bateries són encara menys d&#39;una desena part.</p></div><div class="tile" style="--c:#ffb52e"><div class="u"></div><div class="n">35,2<small>GW</small></div><p>de projectes amb accés a la xarxa concedit, i uns altres 14,7 GW esperen permís. Que es construeixin depèn de la connexió, la seguretat i el finançament.</p></div></div>
+      <p class="src">Fonts: <a href="https://www.sistemaelectrico-ree.es/sites/default/files/informes/2026/ise-2025.pdf" rel="noopener">Red Eléctrica, Informe del Sistema Eléctrico 2025</a> i <a href="https://elperiodicodelaenergia.com/el-almacenamiento-con-baterias-en-espana-afronta-nuevos-retos-conexion-a-la-red-seguridad-y-financiacionacion" rel="noopener">El Periódico de la Energía</a> (18 de novembre del 2026); accés flexible: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17571" rel="noopener">BOE-A-2026-17571</a>.</p>
+      <div class="prose" style="margin-top:28px"><h3>I per a una empresa</h3><p>El que importa és quant del teu consum cau a les hores cares i quanta potència demanes als teus pics. Amb dades públiques no es pot calcular quant estalviaria una empresa concreta: depèn del seu consum, el seu contracte i del que accepti la seva distribuïdora. En el model Energy as a Service (EaaS), l&#39;actiu el finança un fons i el pagament s&#39;integra en l&#39;operació.</p></div>
+      <div class="cards3"><a class="cardb" href="/ca/blog/quant-emmagatzematge-hi-ha-a-espanya/"><b>Espanya té menys bateries de les que et penses: el 0,76 % del que consumeix el seu dia més carregat</b><span>Quantes bateries hi ha i què falta.</span></a><a class="cardb" href="/ca/blog/mercat-de-capacitat-empreses/"><b>Una bateria a la teva empresa podrà cobrar per estar disponible, però gairebé mai sola</b><span>Què pot cobrar una bateria.</span></a><a class="cardb" href="/ca/blog/bateria-magatzem-frigorific/"><b>Què guanya un magatzem frigorífic amb una bateria, del segur al possible</b><span>Un cas real, del segur al possible.</span></a></div></div></section>
+<section class="cta2"><div class="wrap"><h2>Quant del teu consum cau a les hores cares?</h2><p>Amb la teva autorització descarreguem la teva corba de consum real de Datadis i, en una setmana, et diem quin resultat pots esperar, amb números: quant del teu consum cau a les hores cares, quant pagues pels pics i quina opció t&#39;encaixa. Si el cas no surt, també t&#39;ho diem. L&#39;auditoria no costa res i no hi ha inversió inicial.</p><a class="btn" href="/#contacto">Sol·licitar l&#39;auditoria gratuïta</a></div></section>
+</main>
+<footer class="gf"><div class="wrap"><span>© 2026 Vesta Energia · Barcelona</span><span><a href="/">vestaenergia.com</a> · <a href="/ca/blog/">Blog</a> · <a href="/ca/com-funciona-l-electricitat/">Guia</a></span></div></footer>
+<script type="application/json" id="g-cfg">{"lang":"ca","page":"bat","t":{"map":{"play":"Reprodueix","pause":"Pausa","tech":{"solar":"Solar","eolica":"Eòlica","hidraulica":"Hidràulica i bombament","nuclear":"Nuclear","gas":"Gas"},"msgSol":"Al migdia mana la solar i el gas baixa al seu mínim.","msgGas":"Quan cau el sol pugen el gas i l'aigua per cobrir la demanda.","msgBase":"De matinada, la nuclear i l'eòlica sostenen gairebé tot."},"more":"Veure la pàgina","soon":"Pròximament","prof":"Un dia mitjà de novembre del 2026, hora a hora (arrossega per recórrer-lo)","ofgen":"de la generació","bat":{"cap":"Potència instal·lada de bateries a Espanya","y25":"Finals del 2025","n26":"Novembre del 2026","alt":"Bateries a Espanya: 96 MW a finals del 2025 i uns 306 MW al novembre del 2026","read":"Red Eléctrica; la xifra del 2026 la recull AleaSoft (cita d'un tercer).","chartalt":"Consum d'una fàbrica d'exemple al llarg del dia, amb i sense bateria. Amb bateria, el pic baixa.","l0":"Sense bateria","l1":"Amb bateria","none":"Amb aquesta bateria el pic no baixa: és massa petita per a aquest consum.","res":"El pic que prens de la xarxa baixa de <b>{p0} kW<\/b> a <b>{p1} kW<\/b> (−{r} %). És una fàbrica inventada: el que això valgui en euros depèn del teu contracte i dels teus peatges."},"gapnames":{"nuclear":"Nuclear","eolica":"Eòlica","solar":"Solar","hidra":"Hidràulica i bombament","gas":"Gas"},"gapalt":"Generació d'Espanya per hora en un dia mitjà de novembre del 2026, apilada per tecnologia. La zona vermella és el que falta en treure tecnologies.","gapline":"El que hi havia (generació total)","gap0":"Amb totes les peces, la generació cobreix cada hora. <b>Treu-ne una<\/b> i mira aparèixer el buit vermell.","gap1":"Sense <b>{off}<\/b>, la generació es queda curta: el major buit és de <b>{gw} GW<\/b> a les <b>{h}<\/b>, i falta el <b>{pct} %<\/b> de l'energia del dia. Caldria importar-la, treure-la d'un emmagatzematge o consumir menys.","v":{"s1":"Amb la tensió de partida, el corrent és el 100 % i les pèrdues també. <b>Puja la tensió.<\/b>","sN":"Amb <b>{m} vegades<\/b> més tensió, la mateixa potència viatja amb el <b>{i} %<\/b> del corrent. Com que les pèrdues depenen del quadrat del corrent, cauen al <b>{l} %<\/b>."},"bal":{"ok":"<b>Equilibri.<\/b> La freqüència es manté en 50 Hz. És el que Red Eléctrica busca cada segon.","low":"Es genera <b>menys<\/b> del que es consumeix: la freqüència baixa. Cal pujar generació (o baixar consum) de seguida. Les màquines giratòries frenen la caiguda uns segons amb la seva inèrcia.","high":"Es genera <b>més<\/b> del que es consumeix: la freqüència puja. Cal baixar generació, pujar consum o guardar l'excés.","lowv":"Baixa de 50 Hz","highv":"Puja de 50 Hz"},"sol":{"night":"De nit no hi ha producció: els electrons no es mouen.","mid":"Amb el sol baix, el panell en produeix una part. Els electrons comencen a circular.","noon":"Cap al migdia el panell dona el màxim. És quan més energia sobra i més cau el preu del mercat."}},"techs":[],"mix":{"2026":{"bombeo":[944,825,722,692,674,680,951,1379,1441,835,454,407,354,335,403,555,852,1852,2544,2658,2684,2446,1812,1168],"carbon":[76,64,63,62,64,68,72,74,74,74,74,73,73,73,74,76,77,78,77,77,77,77,77,76],"eolica":[9765,9574,9424,9232,9152,9182,9161,9142,8933,8509,8454,8540,8738,8981,9163,9097,9239,9389,9806,10180,10538,10603,10648,10543],"gas":[7058,6715,6458,6299,6182,6295,7161,8043,7885,6162,4839,4246,4033,4053,4273,4689,5903,8171,9267,9496,9403,9069,8174,7225],"hidraulica":[1546,1403,1314,1256,1171,1257,1523,1960,1929,1408,1136,1059,983,989,1076,1267,1644,2389,3048,3207,3212,2760,2165,1709],"nuclear":[5968,5972,5976,5979,5983,5986,5988,5989,5990,5991,5964,5938,5937,5938,5938,5940,5943,5946,5948,5951,5956,5960,5962,5884],"otras":[763,761,755,750,747,752,759,764,764,745,716,691,685,691,701,710,734,761,792,826,812,782,775,751],"solar":[83,71,62,61,59,60,63,101,2359,8429,12124,13660,14423,14360,13792,12154,8649,2730,260,167,151,125,110,88]}}}</script>
+<script type="module" src="/como-funciona-la-electricidad/guia.js"></script>
 <script>try{localStorage.setItem('vesta-lang','ca')}catch(e){}</script>
 </body>
 </html>
