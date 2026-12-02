@@ -99,7 +99,7 @@ function initTech() {
       <div class="pm"><div class="y"><b>+</b><span>${d.ok}</span></div><div class="n"><b>–</b><span>${d.ko}</span></div></div>
       <div class="meta">${d.tags.map(t => `<span class="tag on">${t}</span>`).join('')}</div>
       <p class="src">${d.share}</p>
-      ${d.href ? `<a class="go" href="${d.href}" data-go="${d.page}">${T.more} →</a>` : `<span class="go soon">${T.soon}</span>`}</div>
+      ${d.href ? `<a class="go" href="${d.href}" data-go="${d.page}">${d.more || T.more} →</a>` : `<span class="go soon">${T.soon}</span>`}</div>
       <div class="prof"><div class="cap">${d.series ? T.prof : T.bat.cap}</div><div id="prof-svg"></div><div class="read" id="prof-read" aria-live="polite"></div></div>`;
     const ps = $('#prof-svg', panel);
     if (d.series) {
@@ -253,4 +253,84 @@ function initBlocks() {
   });
 }
 
-initStory(); initTech(); initGap(); initVolt(); initBal(); initSolar(); initBat(); initBlocks();
+
+/* ---------- subpagina "alta tension y futuro" ---------- */
+const fkv = v => fmt(v) + ' kV';
+function initTrf() {
+  const host = $('#trf'); if (!host) return; const TT = cfg.mas.trf, VIN = 20;
+  const r = $('#t-in'), c1 = $('#t-c1'), c2 = $('#t-c2'), w1 = $('#t-w1'), w2 = $('#t-w2'); let mode = 'ac', k = 20, t = 0, vis = true;
+  const coils = (g, n, x0, col) => { g.innerHTML = ''; const y0 = 28, y1 = 192, st = (y1 - y0) / n; for (let i = 0; i < n; i++) el('rect', { x: x0, y: (y0 + i * st + st * .18).toFixed(1), width: 74, height: Math.max(1.8, st * .5).toFixed(1), rx: 1.6, fill: col }, g); };
+  const wave = (path, x0, w, amp, cy, ph, dc, flatTop) => { let d = ''; for (let i = 0; i <= 60; i++) { const x = x0 + i / 60 * w, y = dc ? (flatTop ? cy - amp : cy) : cy - amp * Math.sin((i / 60 * 3 + ph) * 6.283); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } path.setAttribute('d', d); };
+  const draw = () => { const a2 = 22 + 22 * Math.log(k) / Math.log(20); wave(w1, 40, 160, 22, 265, t, mode === 'dc', true); wave(w2, 280, 160, a2, 265, t, mode === 'dc', false); };
+  const upd = () => {
+    k = +r.value; const V = VIN * k; $('#t-out').textContent = '×' + k; coils(c1, 2, 108, '#ffb52e'); coils(c2, Math.min(40, 2 * k), 298, '#4dabf7');
+    const ac = mode === 'ac'; $('#t-ov').textContent = ac ? fkv(V) : T.mas0 || '0 V'; $('#t-vl').textContent = ac ? fkv(V) : '0 V';
+    $('#t-oi').textContent = ac ? fmt1(100 / k) + ' %' : '0 %'; $('#t-bi').style.width = (ac ? 100 / k : 0) + '%';
+    $('#t-ol').textContent = ac ? (V >= 220 ? TT.lvl[2] : V >= 30 ? TT.lvl[1] : TT.lvl[0]) : TT.none;
+    $('#t-say').innerHTML = !ac ? TT.dc : (k === 1 ? TT.ac : TT.ac + ' ' + tpl(TT.loss, { k, k2: k * k, l: (100 / (k * k)).toFixed(2).replace('.', ',') }));
+    draw();
+  };
+  r.oninput = upd; $$('.seg button', host).forEach(b => b.onclick = () => { mode = b.dataset.m; $$('.seg button', host).forEach(x => x.setAttribute('aria-pressed', String(x === b))); upd(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(host);
+  let last = performance.now(); const loop = now => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; if (!vis || reduce || mode === 'dc') return; t -= dt * .35; draw(); };
+  upd(); requestAnimationFrame(loop);
+}
+function initLadder() {
+  const host = $('#ladder'); if (!host) return; const D = cfg.mas.ladder, list = $('#lad-list'), det = $('#lad-det'); let cur = 1;
+  const show = i => { cur = i; $$('button', list).forEach((b, j) => b.setAttribute('aria-selected', String(j === i))); const d = D[i];
+    det.style.setProperty('--c', d.color); det.innerHTML = `<div class="ld-v" style="color:${d.color}">${d.v}</div><h3>${d.name}</h3><p>${d.what}</p><div class="ld-row"><b>${T.mas.who}</b><span>${d.who}</span></div><div class="ld-row"><b>${T.mas.why}</b><span>${d.why}</span></div>`; };
+  D.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.style.setProperty('--c', d.color);
+    const pct = Math.max(8, Math.log10(d.vk * 1000) / Math.log10(400000) * 100); b.innerHTML = `<span class="ln"><i style="background:${d.color}"></i>${d.name}</span><span class="lv">${d.v}</span><span class="lb"><b style="width:${pct}%;background:${d.color}"></b></span>`; b.onclick = () => show(i); list.appendChild(b); });
+  show(cur);
+}
+function initHood() {
+  const host = $('#hood'); if (!host) return; const H = cfg.mas.hood, N = 200, PV = 1.8;
+  const shape = [.25, .22, .2, .2, .2, .25, .4, .6, .55, .4, .35, .35, .45, .5, .4, .35, .4, .6, .9, 1, .95, .8, .55, .35], ss = shape.reduce((a, b) => a + b, 0);
+  const load = shape.map(v => v * 8.8 / ss * N), smax = Math.max(...S.solar), pvh = S.solar.map(v => PV * N * v / smax);
+  const rp = $('#h-p'), rb = $('#h-b'), chart = $('#h-chart'), W = 640, Hh = 340, ml = 52, mr = 12;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': H.alt }, chart); const X = h => ml + h / 23 * (W - ml - mr);
+  const draw = () => {
+    const p = +rp.value / 100, B = +rb.value, Pm = B / 2; $('#h-po').textContent = `${rp.value} % (${Math.round(N * p)})`; $('#h-bo').textContent = B + ' kWh';
+    const prod = pvh.map(v => v * p), grid = []; let soc = 0;
+    for (let d = 0; d < 2; d++) for (let h = 0; h < 24; h++) { const bal = prod[h] - load[h]; let g; if (bal >= 0) { const ch = Math.min(bal, Pm, (B - soc) / .9); soc += ch * .9; g = -(bal - ch); } else { const dis = Math.min(-bal, Pm, soc); soc -= dis; g = -bal - dis; } if (d) grid[h] = g; }
+    const ex = Math.max(0, -Math.min(...grid)), im = Math.max(0, Math.max(...grid)), sp = prod.reduce((a, b) => a + b, 0), sx = grid.reduce((a, g) => a + Math.max(0, -g), 0), auto = sp > 0 ? 100 * (1 - sx / sp) : 0;
+    svg.innerHTML = '';
+    const topMax = Math.ceil(Math.max(...load, ...prod, 100) / 100) * 100, y0 = 14, y1 = 178, Yt = v => y1 - (y1 - y0) * v / topMax;
+    for (let g = 0; g <= topMax; g += 100) { el('line', { x1: ml, x2: W - mr, y1: Yt(g), y2: Yt(g), class: 'gl' }, svg); const tx = el('text', { x: ml - 8, y: Yt(g) + 4, 'text-anchor': 'end', class: 'ax' }, svg); tx.textContent = g; }
+    el('polygon', { points: `${X(0)},${Yt(0)} ${prod.map((v, h) => X(h).toFixed(1) + ',' + Yt(v).toFixed(1)).join(' ')} ${X(23)},${Yt(0)}`, fill: '#ffd43b', opacity: .55 }, svg);
+    el('polyline', { points: load.map((v, h) => X(h).toFixed(1) + ',' + Yt(v).toFixed(1)).join(' '), fill: 'none', stroke: '#e9eff6', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, svg);
+    const gm = Math.max(100, Math.ceil(Math.max(ex, im) / 100) * 100), yz = 262, ys = 52 / gm * 1; const Yg = v => yz - v * 60 / gm;
+    el('line', { x1: ml, x2: W - mr, y1: yz, y2: yz, stroke: 'rgba(255,255,255,.3)' }, svg);
+    const bw = (W - ml - mr) / 24 * .62; grid.forEach((g, h) => { const y = Yg(g); el('rect', { x: (X(h) - bw / 2).toFixed(1), y: Math.min(y, yz).toFixed(1), width: bw.toFixed(1), height: Math.max(.5, Math.abs(yz - y)).toFixed(1), fill: g > 0 ? '#ff922b' : '#51cf66' }, svg); });
+    for (let h = 0; h < 24; h += 3) { const tx = el('text', { x: X(h), y: Hh - 8, 'text-anchor': 'middle', class: 'ax' }, svg); tx.textContent = hh(h); }
+    const lt = el('text', { x: ml, y: 204, class: 'ax', style: 'fill:#93a4b7' }, svg); lt.textContent = H.imp + ' (+) / ' + H.exp + ' (-), kW';
+    $('#h-say').innerHTML = (ex < 1 && p * 100 <= 10) ? H.low : tpl(H.msg, { ex: fmt(ex), im: fmt(im), auto: fmt(auto) });
+  };
+  rp.oninput = draw; rb.oninput = draw; draw();
+}
+function initSofc() {
+  const host = $('#sofc'); if (!host) return; const S5 = cfg.mas.sofc; let step = 1, fuel = 'gas'; const svgEl = $('#sf-svg');
+  const render = () => {
+    const st = S5.steps[step - 1]; $('#sf-say').innerHTML = `<b>${st[0]}</b><br>${st[1] || S5[fuel]}`; $('#sf-n').textContent = `${S5.step} ${step} ${S5.of} 5`;
+    $$('[data-from]', svgEl).forEach(g => { g.style.opacity = step >= +g.dataset.from ? 1 : .07; });
+    svgEl.classList.toggle('move', step >= 3); $('#sf-bulb').setAttribute('class', step >= 5 ? 'on' : '');
+    $('#sf-fuel').textContent = fuel === 'gas' ? S5.fuel_gas : S5.fuel_h2; $('#sf-prod').textContent = fuel === 'gas' ? S5.prod_gas : S5.prod_h2;
+    $('#sf-prev').disabled = step === 1; $('#sf-next').disabled = step === 5;
+  };
+  $('#sf-prev').onclick = () => { step = Math.max(1, step - 1); render(); }; $('#sf-next').onclick = () => { step = Math.min(5, step + 1); render(); };
+  $$('.seg button', host).forEach(b => b.onclick = () => { fuel = b.dataset.f; $$('.seg button', host).forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  render();
+}
+function initSmr() {
+  const host = $('#smr-lab'); if (!host) return; const SM = cfg.mas.smr, ALM = 1011, LOM = 64, rs = $('#sm-s'), rn = $('#sm-n'), ch = $('#sm-chart');
+  const draw = () => {
+    const s = +rs.value, n = +rn.value, tot = s * n, mx = Math.max(ALM, tot, LOM) * 1.04; $('#sm-so').textContent = s + ' MW'; $('#sm-no').textContent = n;
+    const row = (label, inner, val) => `<div class="smr-row"><div class="t"><span>${label}</span><output>${fmt(val)} MW</output></div><div class="smr-bar">${inner}</div></div>`;
+    ch.innerHTML = `<div role="img" aria-label="${SM.alt}">` + row(SM.alm, `<b style="width:${ALM / mx * 100}%;background:#868e96"></b>`, ALM) +
+      row(SM.mods, Array.from({ length: n }, () => `<b style="width:${s / mx * 100}%;background:#b197fc"></b>`).join(''), tot) + row(SM.lom, `<b style="width:${LOM / mx * 100}%;background:#868e96"></b>`, LOM) + '</div>';
+    $('#sm-say').innerHTML = tpl(SM.res, { n, s, t: fmt(tot), need: Math.ceil(ALM / s) });
+  };
+  rs.oninput = draw; rn.oninput = draw; draw();
+}
+
+initStory(); initTech(); initGap(); initVolt(); initBal(); initSolar(); initBat(); initBlocks(); initTrf(); initLadder(); initHood(); initSofc(); initSmr();

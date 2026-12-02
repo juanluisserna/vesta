@@ -312,4 +312,22 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/"/>
   </url>
+  <url>
+    <loc>https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/alta-tensio-xarxes-locals-i-noves-fonts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/com-funciona-l-electricitat/alta-tensio-xarxes-locals-i-noves-fonts/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/alta-tensio-xarxes-locals-i-noves-fonts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/"/>
+  </url>
 </urlset>
