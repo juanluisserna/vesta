@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vestaenergia.com/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -239,5 +239,77 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/como-deja-el-psoe-la-red-electrica-nacional/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/como-funciona-la-electricidad/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/com-funciona-l-electricitat/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/xarxa-electrica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/com-funciona-l-electricitat/xarxa-electrica/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/xarxa-electrica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/red-electrica/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/como-funciona-la-electricidad/energia-solar-fotovoltaica/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/energia-solar-fotovoltaica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/energia-solar-fotovoltaica/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/energia-solar-fotovoltaica/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/energia-solar-fotovoltaica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/energia-solar-fotovoltaica/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/como-funciona-la-electricidad/baterias/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/bateries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/baterias/"/>
   </url>
 </urlset>

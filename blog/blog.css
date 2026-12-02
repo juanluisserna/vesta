@@ -307,3 +307,7 @@ footer a{color:#c2d0de}
 .timeline li::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--flame)}
 .timeline b{font-family:var(--font-head);font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.article-body .timeline li{grid-template-columns:minmax(0,1fr)}}
+.guide-callout{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:36px;padding:16px 20px;border:1px solid rgba(255,122,26,.35);border-radius:14px;background:var(--cream);text-decoration:none;color:var(--ink);font-size:.97rem}
+.guide-callout b{font-family:var(--font-head);color:var(--flame-deep);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.guide-callout u{text-decoration:none;border-bottom:1px solid rgba(255,122,26,.5);font-weight:600}
+.guide-callout:hover u{border-bottom-color:var(--flame)}

@@ -307,6 +307,22 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.88);backdrop-f
 .why-card h3{font-size:1.05rem;margin-bottom:8px;color:#fff}
 .why-card p{font-size:.9rem;color:#b9c6d4}
 
+/* ---------- GUIA ---------- */
+.guide-sec{background:var(--navy);color:#f4ede0;border-top:1px solid rgba(255,255,255,.07)}
+.guide-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.guide-sec .kicker{color:var(--ember)}
+.guide-sec h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:14px;color:#fff}
+.guide-sec p{color:#b9c6d4;font-size:1.05rem;margin-bottom:18px}
+.guide-list{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
+.guide-list li{position:relative;padding-left:26px;color:#dbe4ee;font-size:.97rem}
+.guide-list li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:2px;background:var(--ember)}
+.guide-img{display:block;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .25s ease}
+.guide-img:hover{transform:translateY(-3px)}
+.guide-img img{display:block;width:100%;height:auto}
+.guide-img span{display:block}
+@media(max-width:820px){.guide-inner{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.guide-img{transition:none}.guide-img:hover{transform:none}}
+
 /* ---------- FAQ ---------- */
 details{background:var(--white);border:1px solid rgba(22,34,47,.08);border-radius:16px;margin-bottom:12px;box-shadow:0 3px 10px rgba(22,34,47,.05);overflow:hidden}
 summary{cursor:pointer;padding:20px 24px;font-weight:600;font-family:var(--font-head);font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -465,6 +481,7 @@ try{if(sessionStorage.getItem('vesta-on')==='1'){document.getElementById('intro'
       <a class="nav-item" href="#como"><span lang="es">Cómo funciona</span><span lang="ca">Com funciona</span></a>
       <a class="nav-item" href="#sectores"><span lang="es">Sectores</span><span lang="ca">Sectors</span></a>
       <a class="nav-item" href="#faq">FAQ</a>
+      <a class="nav-item" href="/como-funciona-la-electricidad/" data-href-es="/como-funciona-la-electricidad/" data-href-ca="/ca/com-funciona-l-electricitat/"><span lang="es">Guía</span><span lang="ca">Guia</span></a>
       <a class="nav-item" href="/blog/" data-href-es="/blog/" data-href-ca="/ca/blog/"><span lang="es">Blog</span><span lang="ca">Blog</span></a>
       <div class="lang-switch" role="group" aria-label="Idioma">
         <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
@@ -479,9 +496,9 @@ try{if(sessionStorage.getItem('vesta-on')==='1'){document.getElementById('intro'
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <a class="hero-news" href="/blog/como-deja-el-psoe-la-red-electrica-nacional/" data-href-es="/blog/como-deja-el-psoe-la-red-electrica-nacional/" data-href-ca="/ca/blog/com-deixa-el-psoe-la-xarxa-electrica-nacional/">
-        <span class="hn-label"><span lang="es">Nuevo en el blog</span><span lang="ca">Nou al blog</span></span>
-        <span class="hn-title"><u><span lang="es">¿Cómo deja el PSOE la red eléctrica nacional al siguiente gobierno?</span><span lang="ca">Com deixa el PSOE la xarxa elèctrica nacional al següent govern?</span></u>&nbsp;→</span>
+      <a class="hero-news" href="/como-funciona-la-electricidad/" data-href-es="/como-funciona-la-electricidad/" data-href-ca="/ca/com-funciona-l-electricitat/">
+        <span class="hn-label"><span lang="es">Nueva guía visual</span><span lang="ca">Nova guia visual</span></span>
+        <span class="hn-title"><u><span lang="es">Cómo funciona la electricidad en España, de la central a tu fábrica</span><span lang="ca">Com funciona l'electricitat a Espanya, de la central a la teva fàbrica</span></u>&nbsp;→</span>
       </a>
       <span class="eyebrow">⚡ <span lang="es">Soluciones energéticas para la industria</span><span lang="ca">Solucions energètiques per a la indústria</span></span>
       <h1>
@@ -763,6 +780,27 @@ try{if(sessionStorage.getItem('vesta-on')==='1'){document.getElementById('intro'
   </div>
 </section>
 
+<!-- ================= GUIA ================= -->
+<section class="guide-sec" id="guia">
+  <div class="wrap guide-inner">
+    <div class="guide-text reveal">
+      <span class="kicker"><span lang="es">Guía visual · Nuevo</span><span lang="ca">Guia visual · Nou</span></span>
+      <h2><span lang="es">Cómo funciona la electricidad en España, de la central a tu fábrica</span><span lang="ca">Com funciona l'electricitat a Espanya, de la central a la teva fàbrica</span></h2>
+      <p><span lang="es">Un mapa 3D de la red eléctrica, las seis tecnologías que generan y almacenan la energía, y simuladores para tocar. Con datos reales de ENTSO-E y Red Eléctrica.</span><span lang="ca">Un mapa 3D de la xarxa elèctrica, les sis tecnologies que generen i emmagatzemen l'energia, i simuladors per tocar. Amb dades reals d'ENTSO-E i Red Eléctrica.</span></p>
+      <ul class="guide-list">
+        <li><span lang="es">Cuánta electricidad consume España en un día, y de dónde sale</span><span lang="ca">Quanta electricitat consumeix Espanya en un dia, i d'on surt</span></li>
+        <li><span lang="es">Quita una tecnología y mira qué energía falta en cada hora</span><span lang="ca">Treu una tecnologia i mira quina energia falta a cada hora</span></li>
+        <li><span lang="es">Recorta el pico de una fábrica con una batería</span><span lang="ca">Retalla el pic d'una fàbrica amb una bateria</span></li>
+      </ul>
+      <a class="btn btn-flame" href="/como-funciona-la-electricidad/" data-href-es="/como-funciona-la-electricidad/" data-href-ca="/ca/com-funciona-l-electricitat/"><span lang="es">Explorar la guía</span><span lang="ca">Explorar la guia</span> →</a>
+    </div>
+    <a class="guide-img reveal" href="/como-funciona-la-electricidad/" data-href-es="/como-funciona-la-electricidad/" data-href-ca="/ca/com-funciona-l-electricitat/">
+      <span lang="es"><img src="/como-funciona-la-electricidad/og/hub-es.png" alt="Mapa 3D de la red eléctrica de España con centrales, líneas de alta tensión y ciudades" width="1200" height="630" loading="lazy"></span>
+      <span lang="ca"><img src="/como-funciona-la-electricidad/og/hub-ca.png" alt="Mapa 3D de la xarxa elèctrica d'Espanya amb centrals, línies d'alta tensió i ciutats" width="1200" height="630" loading="lazy"></span>
+    </a>
+  </div>
+</section>
+
 <!-- ================= BLOG ================= -->
 <section class="blog-sec" id="blog">
   <div class="wrap">
@@ -905,7 +943,7 @@ try{if(sessionStorage.getItem('vesta-on')==='1'){document.getElementById('intro'
       <span lang="es">Barcelona · Custodiamos la energía de tu negocio · Los datos que nos envíes se usan solo para responderte (RGPD)</span>
       <span lang="ca">Barcelona · Custodiem l'energia del teu negoci · Les dades que ens enviïs s'usen només per respondre't (RGPD)</span>
     </div>
-    <div class="foot-links"><a href="/blog/" data-href-es="/blog/" data-href-ca="/ca/blog/">Blog</a> · <a href="/blog/feed.xml" data-href-es="/blog/feed.xml" data-href-ca="/ca/blog/feed.xml">RSS</a> · © 2026 Vesta Energia</div>
+    <div class="foot-links"><a href="/como-funciona-la-electricidad/" data-href-es="/como-funciona-la-electricidad/" data-href-ca="/ca/com-funciona-l-electricitat/"><span lang="es">Guía</span><span lang="ca">Guia</span></a> · <a href="/blog/" data-href-es="/blog/" data-href-ca="/ca/blog/">Blog</a> · <a href="/blog/feed.xml" data-href-es="/blog/feed.xml" data-href-ca="/ca/blog/feed.xml">RSS</a> · © 2026 Vesta Energia</div>
   </div>
 </footer>
 
