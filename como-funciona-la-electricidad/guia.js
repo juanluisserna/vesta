@@ -30,8 +30,13 @@ function countUp() {
   const n = $('#bs-n'); if (!n) return; const v = +n.dataset.v; if (reduce || !v) return;
   const t0 = performance.now(), D = 2200; const f = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); n.textContent = fmt(v * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
 }
-async function initStory() {
+function initStory() {
   const root = $('#story'); if (!root) return; countUp();
+  /* el mapa 3D (three.js, unos 700 KB) se carga cuando la pagina ya esta lista y el navegador esta libre: no compite con el texto */
+  const go = () => startStory(root), idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 600));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+}
+async function startStory(root) {
   const mod = window.__initRed3D ? { initRed3D: window.__initRed3D } : await import('./red-3d.js');
   const hud = $('.hud-hour');
   const hd = $('#hud-dem');

@@ -33,7 +33,7 @@ img,svg{max-width:100%}
 .gh .langs a{padding:5px 10px;color:var(--mute);text-decoration:none}
 .gh .langs a.on{background:var(--tx);color:var(--bg)}
 .gh .cta-s{flex:none;font-size:.82rem;font-weight:600;text-decoration:none;color:#241600;background:linear-gradient(135deg,var(--flame),var(--amber));padding:7px 14px;border-radius:99px}
-@media(max-width:1000px){.gh .gtitle,.gh nav span{display:none}}
+@media(max-width:1250px){.gh .gtitle{display:none}}@media(max-width:1000px){.gh nav span{display:none}}
 @media(max-width:640px){.gh{gap:10px}.gh .cta-s{display:none}.gh nav a{padding:6px 9px}}
 
 /* ---------- el relato: mapa fijo + pasos que lo mueven ---------- */
@@ -313,3 +313,6 @@ a.cardb:hover{border-color:var(--amber);transform:translateY(-2px)}
 .smr-row{margin-bottom:18px}.smr-row .t{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute);margin-bottom:5px}.smr-row output{font-family:var(--f-mono);color:var(--tx)}
 .smr-bar{display:flex;gap:3px;height:26px}.smr-bar b{display:block;height:100%;border-radius:6px;min-width:3px}
 @media(max-width:640px){#t-svg .ax,#sf-svg text,#h-chart .ax{font-size:inherit}}
+
+.by{font:500 .78rem var(--f-mono);letter-spacing:.04em;color:var(--dim);margin-top:22px}.by b{color:var(--mute)}.by time{color:var(--mute)}
+.prose .by{margin:0 0 14px}
