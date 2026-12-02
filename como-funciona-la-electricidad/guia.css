@@ -1,0 +1,107 @@
+/* Vesta Energia: seccion "Como funciona la electricidad". Se apoya en /blog/blog.css (variables, nav, pie, tablas, notas). */
+.guide .article-inner{width:min(780px,92vw)}
+.guide-nav,.article-body .guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}.guide-nav li{margin:0}
+.guide-nav a,.guide-nav span{display:inline-block;padding:7px 15px;border-radius:99px;font-size:.88rem;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--ink-soft);background:var(--white)}
+.guide-nav a:hover{border-color:var(--flame);color:var(--flame)}
+.guide-nav a[aria-current=page]{background:var(--slate);border-color:var(--slate);color:#fff}
+.guide-nav span{border-style:dashed;color:var(--ink-mute);background:transparent;font-weight:500}
+.guide .article-body h2{scroll-margin-top:84px}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 6px}
+
+/* pasos del camino de la electricidad */
+.steps{list-style:none;margin:22px 0 10px;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;margin:0;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--slate);color:#fff;font-family:var(--font-head);font-weight:700}
+.steps li b{display:block;font-family:var(--font-head);font-size:1.02rem;margin-bottom:2px}
+.steps li span{font-size:.97rem;color:var(--ink-soft);line-height:1.55}
+.article-body .steps li{margin-bottom:0}
+
+/* tarjetas de tecnologias */
+.tcards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:24px 0}
+.tcard{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c,#aab6c3)}
+.tcard h3{margin:0;font-size:1.18rem}
+.tcard p{margin:0;font-size:.98rem;color:var(--ink-soft)}
+.tcard .pm{display:grid;gap:6px;font-size:.93rem}
+.tcard .pm div{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.tcard .pm b{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:.8rem;color:#fff;margin-top:2px}
+.tcard .pm .y b{background:#2f7d3e}.tcard .pm .n b{background:#c2410c}
+.tcard .es{margin-top:auto;font-size:.86rem;color:var(--ink-mute);border-top:1px solid var(--line);padding-top:10px}
+.tcard .go{font-weight:600;font-size:.92rem;color:var(--flame-deep);text-decoration:none}
+.tcard .go.soon{color:var(--ink-mute);font-weight:500}
+.article-body .tcard a.go{text-decoration:none}
+
+/* matriz de comparacion */
+.matrix td,.matrix th{white-space:normal;vertical-align:top;min-width:120px;line-height:1.45}
+.matrix td:first-child{font-weight:600;white-space:nowrap}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.78rem;font-weight:600;margin-right:4px;white-space:nowrap}
+.chip.si{background:#e3f4e6;color:#1d5c2b}.chip.no{background:#fde8e1;color:#9a3412}.chip.pa{background:#fff3d6;color:#8a5a00}
+
+/* grafico de mezcla */
+.mixchart{width:100%;height:auto;display:block}
+.mixchart text{font-family:var(--font-body);fill:var(--ink-soft)}
+.mixchart .ax{font-size:11.5px}.mixchart .gl{stroke:var(--line)}
+.mixchart .lab{font-size:12.5px;font-weight:600;fill:#fff}
+
+/* roles de la mezcla */
+.roles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:22px 0}
+.role{background:var(--cream);border-radius:14px;padding:16px 18px;border-left:4px solid var(--c,#aab6c3)}
+.role b{display:block;font-family:var(--font-head);margin-bottom:4px}
+.role p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+.article-body .role p{margin:0}
+
+/* ventajas y limites */
+.pc2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:22px 0}
+.pc2 .box{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pc2 .box h3{margin:0 0 8px;font-size:1.05rem}
+.pc2 .box.ok h3{color:#2f7d3e}.pc2 .box.ko h3{color:#c2410c}
+.pc2 ul{margin:0 0 0 18px}.pc2 li{margin-bottom:7px;font-size:.97rem}
+
+/* esquema de flujo (svg) */
+.flow{width:100%;height:auto;display:block}
+.flow text{font-family:var(--font-body);fill:var(--ink)}
+.flow .sub{font-size:12px;fill:var(--ink-soft)}
+.flow .lab{font-size:14px;font-weight:700}
+
+/* dato en España */
+.spain{background:var(--slate);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:28px 0}
+.spain h3{color:#fff;margin:0 0 10px;font-size:1.1rem}
+.spain ul{margin:0 0 0 18px}.spain li{margin-bottom:7px;font-size:.98rem;color:#dbe4ee}
+.spain a{color:#ffd8a8}
+.article-body .spain strong{color:#fff}
+.related{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:18px 0}
+.related a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--white);font-size:.95rem}
+.related a:hover{border-color:var(--flame)}
+.related a b{display:block;font-family:var(--font-head);margin-bottom:3px}
+.article-body .related a{text-decoration:none}
+
+/* mapa 3D */
+.map3d-wrap{position:relative;left:50%;transform:translateX(-50%);width:min(1100px,94vw);margin:24px 0}
+.map3d{position:relative;background:radial-gradient(120% 90% at 50% 20%,#17283a,#0b141d);border-radius:var(--radius);color:#e8eaed;overflow:hidden}
+.map3d canvas{display:block;width:100%;height:clamp(420px,62vw,640px);touch-action:pan-y;cursor:grab}
+.map3d canvas:active{cursor:grabbing}
+.map3d-labels{position:absolute;left:0;top:0;width:100%;height:clamp(420px,62vw,640px);pointer-events:none;overflow:hidden}
+.r3l{position:absolute;left:0;top:0;font:600 11px var(--font-body);color:#f1f3f5;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
+.r3l.nuc{color:#d0bfff}
+.map3d-badge{position:absolute;top:12px;left:12px;background:rgba(255,181,46,.14);border:1px solid rgba(255,181,46,.5);color:#ffd8a8;border-radius:99px;padding:4px 12px;font-size:.76rem;font-weight:600;letter-spacing:.04em}
+.map3d-ui{display:grid;gap:14px;padding:16px 18px 18px;border-top:1px solid rgba(255,255,255,.1)}
+.map3d-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.map3d button,.map3d select{font:inherit;font-size:.9rem;min-height:40px;border-radius:9px;cursor:pointer;background:transparent;color:#e8eaed;border:1px solid rgba(255,255,255,.28);padding:0 13px}
+.map3d button[aria-pressed=true]{background:var(--ember);color:#241600;border-color:var(--ember);font-weight:600}
+.map3d select option{color:#111}
+.map3d button:focus-visible,.map3d select:focus-visible,.map3d input:focus-visible{outline:2px solid #ffb52e;outline-offset:2px}
+.r3-hour{display:flex;align-items:center;gap:12px;flex:1 1 280px}
+.r3-hour input{flex:1;min-height:40px;accent-color:#ffb52e}
+#r3-hv{font:700 1.15rem var(--font-head);min-width:3.4em}
+.r3-lab{font-size:.78rem;color:#9aa8b6;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-right:2px}
+.map3d-read{display:grid;gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.map3d-read{grid-template-columns:minmax(0,1fr)}}
+.r3b{display:grid;grid-template-columns:minmax(86px,auto) 1fr 78px;gap:10px;align-items:center;font-size:.85rem;margin-bottom:5px}
+.r3n{display:flex;align-items:center;gap:7px}.r3n i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.r3t{background:rgba(255,255,255,.1);border-radius:99px;height:9px;display:block}.r3t b{display:block;height:9px;border-radius:99px}
+.r3v{text-align:right;font-variant-numeric:tabular-nums;color:#c8d2dc}
+#r3-msg{margin:0;font-size:.95rem;color:#dbe4ee;line-height:1.5}
+.map3d-note{font-size:.8rem;color:#9aa8b6;margin:0;line-height:1.5}
+.map3d-nogl{padding:40px 24px;text-align:center;color:#c8d2dc}
+.map3d-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:#c8d2dc}
+.map3d-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){.map3d canvas{cursor:default}}
