@@ -26,12 +26,17 @@ const VIEWS = {
   sub: { az: .08, el: .8, z: .5, x: -.23, y: -.4 }, dist: { az: .18, el: .76, z: .34, x: 4.34, y: -1.39 }, cons: { az: -.18, el: .7, z: .26, x: 4.34, y: -1.39 },
   bal: { az: 0, el: 1.0, z: 1.02 }, free: { az: 0, el: .95, z: 1 }
 };
+function countUp() {
+  const n = $('#bs-n'); if (!n) return; const v = +n.dataset.v; if (reduce || !v) return;
+  const t0 = performance.now(), D = 2200; const f = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); n.textContent = fmt(v * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+}
 async function initStory() {
-  const root = $('#story'); if (!root) return;
+  const root = $('#story'); if (!root) return; countUp();
   const mod = window.__initRed3D ? { initRed3D: window.__initRed3D } : await import('./red-3d.js');
   const hud = $('.hud-hour');
+  const hd = $('#hud-dem');
   mod.initRed3D(root, {
-    lang: LANG, mix: MIX, t: T.map, onHour: h => { if (hud) hud.textContent = hh(h); },
+    lang: LANG, mix: MIX, dem: cfg.dem, t: T.map, onHour: (h, m, tot, dem) => { if (hud) hud.textContent = hh(h); if (hd && dem) hd.textContent = fmt(dem) + ' MW'; },
     layout: (w, h) => w < 800 ? { d: 17.5, sx: .45, sz: 2.4 } : { d: 11.6, sx: -2.35, sz: 0 }
   });
   const api = root.__red3d && root.__red3d.api; if (!api) return;
