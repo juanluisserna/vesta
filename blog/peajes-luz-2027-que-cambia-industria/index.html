@@ -40,6 +40,23 @@
 .dv-track u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#16222f;opacity:.55;text-decoration:none}
 .dv-row b{font-family:var(--font-head);font-size:.93rem;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.dv-row{grid-template-columns:minmax(0,1fr) 4.4rem;row-gap:4px}.dv-name{grid-column:1/-1}}
+
+#pz-svg{width:100%;height:auto;display:block;margin-top:4px}
+.pz-read{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font-size:.92rem;color:var(--ink-soft)}
+.pz-read b{font-family:var(--font-head);color:var(--ink);font-variant-numeric:tabular-nums}
+.pz-st{font-weight:600;color:#2f4258;padding:3px 12px;border-radius:999px;background:rgba(47,66,88,.09);transition:background .25s,color .25s}
+.pz-st.ex{color:#fff;background:#e35d00}
+.pz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;font-size:.92rem}
+.pz-ctl label{color:var(--ink-soft)}
+.pz-ctl input{flex:1 1 170px;accent-color:#e35d00;min-width:0}
+.pz-ctl button{font:600 .85rem var(--font-body);border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--ink)}
+.pz-ctl button:hover{border-color:#e35d00;color:#e35d00}
+.pz-leg{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.pz-leg li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.93rem;line-height:1.5;padding:6px 8px;border-radius:10px;transition:background .3s}
+.pz-leg li.on{background:#ffe9d6}
+.pz-n{width:24px;height:24px;border-radius:50%;background:#e35d00;color:#fff;font:700 .8rem/24px var(--font-head);text-align:center;margin-top:1px}
+.pz-leg li.cg .pz-n{background:#8796a8}
+@media(max-width:520px){.pz .chart{padding:20px 12px 14px}#pz-svg .pz-bd{transform-box:fill-box;transform-origin:center;transform:scale(1.5)}}
 </style>
 <script type="application/ld+json">
 {
@@ -105,6 +122,85 @@
 <li><strong>Término de energía:</strong> lo que pagas por cada kWh que consumes. Es el caudal que pasa.</li>
 <li><strong>Exceso de potencia:</strong> un recargo si en algún momento demandas más de lo que contrataste. Es lo que pagas por forzar la tubería.</li>
 </ul>
+<figure class="pz" data-ok="Cabe en la tubería" data-ex="Exceso: pagas recargo" data-pause="Pausar" data-play="Animar">
+<div class="chart">
+<div class="chart-title">Tu factura de la luz, como un recibo del agua</div>
+<div class="chart-sub">Deja que la animación recorra un día de trabajo, o mueve tú la demanda de la fábrica.</div>
+<svg id="pz-svg" viewBox="8 0 712 218" role="img" aria-label="Animación: un depósito de agua (la energía) alimenta una tubería (los peajes) que llega a una fábrica pasando por un contador. El grosor de la tubería es la potencia contratada, 400 kW, y el agua que pasa es la energía consumida. Cuando la fábrica pide más de 400 kW, la tubería se hincha en naranja: es el exceso de potencia, que se paga con recargo.">
+<defs>
+<clipPath id="pz-ct"><rect x="20" y="40" width="112" height="170" rx="10"/></clipPath>
+<clipPath id="pz-cf"><rect id="pz-fc" x="132" y="95" width="440" height="60"/></clipPath>
+<linearGradient id="pz-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc0e6"/><stop offset="1" stop-color="#3f86c2"/></linearGradient>
+</defs>
+<rect x="132" y="95" width="440" height="60" fill="#eef3f8"/>
+<rect id="pz-band" x="132" y="105" width="440" height="40" fill="url(#pz-g)"/>
+<rect class="pz-wall" x="128" y="86" width="448" height="9" rx="3" fill="#2f4258"/>
+<rect class="pz-wall" x="128" y="155" width="448" height="9" rx="3" fill="#2f4258"/>
+<ellipse id="pz-bulge" cx="440" cy="125" rx="66" ry="34" fill="url(#pz-g)" stroke="#e35d00" stroke-width="6" opacity="0"/>
+<g clip-path="url(#pz-cf)"><g id="pz-str" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"><line x1="52" y1="115" x2="68" y2="115"/><line x1="52" y1="135" x2="68" y2="135"/><line x1="92" y1="125" x2="108" y2="125"/><line x1="132" y1="115" x2="148" y2="115"/><line x1="132" y1="135" x2="148" y2="135"/><line x1="172" y1="125" x2="188" y2="125"/><line x1="212" y1="115" x2="228" y2="115"/><line x1="212" y1="135" x2="228" y2="135"/><line x1="252" y1="125" x2="268" y2="125"/><line x1="292" y1="115" x2="308" y2="115"/><line x1="292" y1="135" x2="308" y2="135"/><line x1="332" y1="125" x2="348" y2="125"/><line x1="372" y1="115" x2="388" y2="115"/><line x1="372" y1="135" x2="388" y2="135"/><line x1="412" y1="125" x2="428" y2="125"/><line x1="452" y1="115" x2="468" y2="115"/><line x1="452" y1="135" x2="468" y2="135"/><line x1="492" y1="125" x2="508" y2="125"/><line x1="532" y1="115" x2="548" y2="115"/><line x1="532" y1="135" x2="548" y2="135"/><line x1="572" y1="125" x2="588" y2="125"/><line x1="612" y1="115" x2="628" y2="115"/><line x1="612" y1="135" x2="628" y2="135"/></g></g>
+<rect x="20" y="40" width="112" height="170" rx="10" fill="#fff"/>
+<g clip-path="url(#pz-ct)"><path id="pz-wave" d="M-60 96 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V230 H-60 Z" fill="url(#pz-g)"/></g>
+<rect x="20" y="40" width="112" height="170" rx="10" fill="none" stroke="#2f4258" stroke-width="4"/>
+<text x="64" y="76" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="24" fill="#2f4258">€</text>
+<path id="pz-arr" d="M88 60 l8 10 h-16 z" fill="#e35d00"/>
+<g stroke="#16222f" stroke-width="2"><line x1="186" y1="99" x2="186" y2="151"/><path d="M186 97 l-5 8 h10 z M186 153 l-5 -8 h10 z" fill="#16222f"/></g>
+<rect x="576" y="113" width="64" height="24" fill="#2f4258"/>
+<circle cx="604" cy="125" r="26" fill="#fff" stroke="#2f4258" stroke-width="4"/>
+<line id="pz-needle" x1="604" y1="125" x2="604" y2="107" stroke="#e35d00" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="604" cy="125" r="3.5" fill="#2f4258"/>
+<path d="M640 212 V118 L664 100 V118 L688 100 V118 L712 100 V212 Z" fill="#2f4258"/>
+<rect x="696" y="70" width="10" height="34" fill="#2f4258"/>
+<g fill="#ffcf70"><rect class="pz-win" x="651" y="140" width="10" height="12" rx="1.5"/><rect class="pz-win" x="651" y="166" width="10" height="12" rx="1.5"/><rect class="pz-win" x="669" y="140" width="10" height="12" rx="1.5"/><rect class="pz-win" x="669" y="166" width="10" height="12" rx="1.5"/><rect class="pz-win" x="687" y="140" width="10" height="12" rx="1.5"/><rect class="pz-win" x="687" y="166" width="10" height="12" rx="1.5"/></g>
+<line x1="14" y1="212" x2="716" y2="212" stroke="#d9dee4" stroke-width="2"/>
+<g class="pz-bd"><circle cx="76" cy="22" r="14" fill="#e35d00" stroke="#fff" stroke-width="2.5"/><text x="76" y="27" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text></g>
+<g class="pz-bd"><circle cx="186" cy="64" r="14" fill="#e35d00" stroke="#fff" stroke-width="2.5"/><text x="186" y="69" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">2</text></g>
+<g class="pz-bd"><circle cx="300" cy="125" r="14" fill="#e35d00" stroke="#fff" stroke-width="2.5"/><text x="300" y="130" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">3</text></g>
+<g class="pz-bd" id="pz-b4"><circle cx="440" cy="72" r="14" fill="#e35d00" stroke="#fff" stroke-width="2.5"/><text x="440" y="77" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">4</text></g>
+<g class="pz-bd"><circle cx="604" cy="80" r="14" fill="#8796a8" stroke="#fff" stroke-width="2.5"/><text x="604" y="85" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">5</text></g>
+</svg>
+<div class="pz-read"><span>Potencia contratada <b>400 kW</b></span><span>Tu fábrica pide ahora <b id="pz-d">300 kW</b></span><span class="pz-st" id="pz-st">Cabe en la tubería</span></div>
+<div class="pz-ctl"><label for="pz-r">Demanda de tu fábrica</label><input type="range" id="pz-r" min="100" max="560" step="10" value="300"><button type="button" id="pz-btn">Pausar</button></div>
+<ol class="pz-leg">
+<li id="pz-l1"><span class="pz-n">1</span><span><strong>Energía:</strong> el agua. Su precio cambia cada hora con el mercado.</span></li>
+<li id="pz-l2"><span class="pz-n">2</span><span><strong>Término de potencia:</strong> el grosor de la tubería que contratas, en kW. Lo pagas cada mes, la llenes o no.</span></li>
+<li id="pz-l3"><span class="pz-n">3</span><span><strong>Término de energía:</strong> el agua que pasa, en kWh. Cuanto más consumes, más pagas.</span></li>
+<li id="pz-l4"><span class="pz-n">4</span><span><strong>Exceso de potencia:</strong> si tu fábrica pide más de lo que cabe, fuerza la tubería y pagas un recargo.</span></li>
+<li id="pz-l5" class="cg"><span class="pz-n">5</span><span><strong>Cargos:</strong> en el mismo contador se suman otros costes del sistema eléctrico, que fija el Gobierno.</span></li>
+</ol>
+</div>
+<figcaption>Animación ilustrativa: la potencia contratada (400 kW) y la demanda de la fábrica son inventadas. Los cargos no son parte de la tubería, pero se pagan en la misma factura.</figcaption>
+</figure>
+<script>
+(function(){
+var svg=document.getElementById('pz-svg');if(!svg)return;
+var fig=svg.closest('figure'),C=400,$=function(i){return document.getElementById(i)};
+var band=$('pz-band'),fc=$('pz-fc'),str=$('pz-str'),bul=$('pz-bulge'),b4=$('pz-b4'),wave=$('pz-wave'),arr=$('pz-arr'),nd=$('pz-needle'),
+rng=$('pz-r'),btn=$('pz-btn'),dEl=$('pz-d'),st=$('pz-st'),l4=$('pz-l4'),walls=svg.querySelectorAll('.pz-wall'),wins=svg.querySelectorAll('.pz-win');
+var red=false;try{red=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var playing=!red,vis=true,raf=null,last=null,T=0,d=300,off=0,wo=0,lastEx=null;
+function auto(t){var x=(t%14)/14,b=180+160*Math.sin(Math.PI*Math.min(1,Math.max(0,(x-0.1)/0.8)));
+b+=140*Math.exp(-Math.pow((x-0.58)/0.035,2))+50*Math.exp(-Math.pow((x-0.3)/0.03,2));return Math.round(b/10)*10}
+function render(){var h=Math.min(60,60*d/C),y=125-h/2;band.setAttribute('y',y);band.setAttribute('height',h);fc.setAttribute('y',y);fc.setAttribute('height',h);
+var ex=Math.max(0,d-C),on=ex>0;bul.setAttribute('opacity',on?1:0);bul.setAttribute('ry',on?Math.min(66,32+ex*0.22):34);b4.setAttribute('opacity',on?1:0.35);
+for(var i=0;i<walls.length;i++)walls[i].setAttribute('fill',on?'#e35d00':'#2f4258');
+for(var j=0;j<wins.length;j++)wins[j].setAttribute('opacity',(0.2+0.8*Math.min(1,d/560)).toFixed(2));
+nd.setAttribute('transform','rotate('+(-120+240*Math.min(1,d/560)).toFixed(1)+' 604 125)');
+dEl.textContent=d+' kW';if(on!==lastEx){st.textContent=on?fig.dataset.ex:fig.dataset.ok;st.classList.toggle('ex',on);l4.classList.toggle('on',on);lastEx=on}
+if(playing)rng.value=d}
+function frame(ts){if(last===null)last=ts;var dt=Math.min(0.05,(ts-last)/1000);last=ts;
+if(playing){T+=dt;d=auto(T)}
+if(playing||!red){off=(off+dt*(25+d*0.22))%40;str.setAttribute('transform','translate('+off.toFixed(1)+',0)');
+wo=(wo+dt*18)%40;wave.setAttribute('transform','translate('+(-wo).toFixed(1)+','+(Math.sin(T*0.9)*3).toFixed(1)+')');
+arr.setAttribute('transform',Math.sin(T*1.1)>0?'':'rotate(180 88 65)')}
+render();raf=vis?requestAnimationFrame(frame):null}
+function start(){if(raf===null){last=null;raf=requestAnimationFrame(frame)}}
+rng.addEventListener('input',function(){playing=false;btn.textContent=fig.dataset.play;d=+rng.value;render();start()});
+btn.addEventListener('click',function(){playing=!playing;btn.textContent=playing?fig.dataset.pause:fig.dataset.play;start()});
+btn.textContent=playing?fig.dataset.pause:fig.dataset.play;
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)start()}).observe(svg)}
+render();start();
+})();
+</script>
 <p>Cada tarifa de acceso se identifica por su tensión. La 3.0TD es la de baja tensión con más de 15 kW, y la 6.1TD, la de alta tensión hasta 30 kV, que es la de muchas industrias. Las 6.2TD, 6.3TD y 6.4TD son para tensiones más altas. Y los precios cambian según la hora, repartida en seis periodos: el periodo 1 es el más caro y el 6, el más barato.</p>
 <h2>Qué propone la CNMC</h2>
 <p>La CNMC ha publicado su propuesta de peajes para 2027 (<a href="https://www.cnmc.es/consultas-publicas/energia/propuesta-resolucion-peajes-acceso-2027" rel="noopener">expediente RAP/DE/009/26</a>). Es una <strong>propuesta</strong>: está en audiencia pública hasta el 16 de diciembre, y la resolución final tiene que aprobarse antes de que acabe el año para aplicarse desde el 1 de enero.</p>
