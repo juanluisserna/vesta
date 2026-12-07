@@ -330,4 +330,22 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/com-funciona-l-electricitat/alta-tensio-xarxes-locals-i-noves-fonts/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/como-funciona-la-electricidad/alta-tension-redes-locales-y-nuevas-fuentes/"/>
   </url>
+  <url>
+    <loc>https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/peatges-llum-2027-que-canvia-industria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/blog/peatges-llum-2027-que-canvia-industria/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/peatges-llum-2027-que-canvia-industria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/"/>
+  </url>
 </urlset>
