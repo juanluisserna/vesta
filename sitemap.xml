@@ -348,4 +348,22 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/peatges-llum-2027-que-canvia-industria/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/peajes-luz-2027-que-cambia-industria/"/>
   </url>
+  <url>
+    <loc>https://vestaenergia.com/blog/baterias-sin-placas-solares-autoconsumo-decreto/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/baterias-sin-placas-solares-autoconsumo-decreto/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/bateries-sense-plaques-solars-autoconsum-decret/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/baterias-sin-placas-solares-autoconsumo-decreto/"/>
+  </url>
+  <url>
+    <loc>https://vestaenergia.com/ca/blog/bateries-sense-plaques-solars-autoconsum-decret/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vestaenergia.com/blog/baterias-sin-placas-solares-autoconsumo-decreto/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://vestaenergia.com/ca/blog/bateries-sense-plaques-solars-autoconsum-decret/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vestaenergia.com/blog/baterias-sin-placas-solares-autoconsumo-decreto/"/>
+  </url>
 </urlset>
